@@ -221,7 +221,7 @@ function attach(server, opts) {
     else if (type === 'checkers') {
       st.board = g.board;
       const color = g.turn;
-      st.checkers = { mustContinue: g.mustContinue, legalTargets: color && !g.winner ? checkers.legalMoves(g, color) : [] };
+      st.checkers = { mustContinue: g.mustContinue, captureRule: g.captureRule === 'free' ? 'free' : 'forced', legalTargets: color && !g.winner ? checkers.legalMoves(g, color) : [] };
     } else if (type === 'rps') {
       const mine = viewerSymbol === 'X' || viewerSymbol === 'O' ? g.choices[viewerSymbol] : null;
       st.rps = { myChoice: mine, choices: { X: !!g.choices.X, O: !!g.choices.O }, revealedChoices: g.winner ? g.revealed : null };
@@ -321,9 +321,11 @@ function attach(server, opts) {
     if (rooms.size >= 5000) return err(conn, 'Servidor cheio. Tenta mais tarde.', 'full');
     const code = genCode(); if (!code) return err(conn, 'Não foi possível criar a sala.');
     conn.name = clean(m.name, 24) || conn.name || 'Jogador';
-    const room = { code, game: GAMES[gameType].create(), seats: { X: { playerId: conn.playerId, name: conn.name, team: clean(m.teamName, 40), conn: null, grace: null }, O: null },
+    const captureRule = gameType === 'checkers' && (m.captureRule === 'free' || m.captureRule === 'livre') ? 'free' : 'forced';   // regra de captura das Damas
+    const room = { code, captureRule, game: GAMES[gameType].create(), seats: { X: { playerId: conn.playerId, name: conn.name, team: clean(m.teamName, 40), conn: null, grace: null }, O: null },
       spectators: new Set(), score: { X: 0, O: 0 }, matchNumber: 1, timeouts: {}, disconnected: null, finished: false,
       turnStartedAt: null, turnTimer: null, lastActive: Date.now(), createdAt: Date.now(), lastMove: null };
+    if (gameType === 'checkers') room.game.captureRule = captureRule;
     rooms.set(code, room);
     attachSeat(room, conn, 'X');
     conn.send({ type: 'game-created', roomCode: code, symbol: 'X', spectator: false, state: stateFor(room, 'X') });
@@ -411,7 +413,7 @@ function attach(server, opts) {
     if (!room || conn.symbol === 'S') return;
     if (!room.game.winner) return conn.send({ type: 'game-info', message: 'A partida ainda não terminou.' });
     if (!room.seats.X || !room.seats.O) return conn.send({ type: 'game-info', message: 'O adversário já saiu da sala.' });
-    room.game = GAMES[room.game.type].create(); room.matchNumber++; room.finished = false; room.timeouts = {}; room.lastMove = null;
+    room.game = GAMES[room.game.type].create(); if (room.game.type === 'checkers') room.game.captureRule = room.captureRule; room.matchNumber++; room.finished = false; room.timeouts = {}; room.lastMove = null;
     armTurn(room); broadcast(room);
     for (const c of members(room)) if (c !== conn) c.send({ type: 'game-info', message: '🔁 Revanche iniciada.' });
   }

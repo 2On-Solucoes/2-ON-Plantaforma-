@@ -53,7 +53,8 @@ const rps = {
  * Peão: anda uma casa só para a frente, mas CAPTURA para a frente e para trás.
  * Dama (♛): "voa" — anda várias casas em qualquer diagonal e captura à distância,
  *           podendo aterrar em qualquer casa livre logo a seguir à peça capturada.
- * Captura obrigatória; capturas múltiplas com a mesma peça (mustContinue).
+ * Captura obrigatória (por omissão) ou livre (g.captureRule === 'free', escolhida ao criar a sala).
+ * Capturas múltiplas com a mesma peça: uma sequência já começada tem de ser concluída (mustContinue).
  * Um peão que chega ao fim a meio de uma captura vira dama e continua a capturar como dama.
  */
 const inB = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
@@ -113,7 +114,8 @@ const checkers = {
       caps = caps.concat(checkers.capturesFor(g, r, c));
       steps = steps.concat(checkers.stepsFor(g, r, c));
     }
-    return caps.length ? caps : steps;
+    if (g.captureRule === 'free') return caps.concat(steps);   // captura livre: capturar é opcional
+    return caps.length ? caps : steps;                         // captura obrigatória (por omissão)
   },
   move(g, sym, m) {
     if (g.winner) return { ok: false, error: 'A partida já terminou.' };
