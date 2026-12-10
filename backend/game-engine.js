@@ -150,5 +150,6 @@ const checkers = {
   }
 };
 
-const GAMES = { tictactoe: ticTacToe, rps, checkers };
+const arcade = require('./arcade');                          // Memória, Caça-palavras e Quiz
+const GAMES = { tictactoe: ticTacToe, rps, checkers, ...arcade.GAMES };
 module.exports = { GAMES, ticTacToe, rps, checkers, other };
