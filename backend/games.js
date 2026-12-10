@@ -225,6 +225,9 @@ function attach(server, opts) {
     } else if (type === 'rps') {
       const mine = viewerSymbol === 'X' || viewerSymbol === 'O' ? g.choices[viewerSymbol] : null;
       st.rps = { myChoice: mine, choices: { X: !!g.choices.X, O: !!g.choices.O }, revealedChoices: g.winner ? g.revealed : null };
+    } else if (GAMES[type].view) {
+      st.board = Array(9).fill(null);                      // o ecrã base exige um tabuleiro; o Arcade desenha o seu por cima
+      st.arcade = GAMES[type].view(g, viewerSymbol);
     }
     return st;
   }
@@ -316,13 +319,14 @@ function attach(server, opts) {
   function leaveCurrent(conn) { if (conn.roomCode) leaveRoom(conn, false); }
   function createRoom(conn, m) {
     leaveCurrent(conn);
-    const gameType = ['tictactoe', 'checkers', 'rps'].includes(m.gameType) ? m.gameType : null;
+    const gameType = typeof m.gameType === 'string' && Object.prototype.hasOwnProperty.call(GAMES, m.gameType) ? m.gameType : null;
     if (!gameType) return err(conn, 'Jogo inválido.', 'bad-game');
     if (rooms.size >= 5000) return err(conn, 'Servidor cheio. Tenta mais tarde.', 'full');
     const code = genCode(); if (!code) return err(conn, 'Não foi possível criar a sala.');
     conn.name = clean(m.name, 24) || conn.name || 'Jogador';
     const captureRule = gameType === 'checkers' && (m.captureRule === 'free' || m.captureRule === 'livre') ? 'free' : 'forced';   // regra de captura das Damas
-    const room = { code, captureRule, game: GAMES[gameType].create(), seats: { X: { playerId: conn.playerId, name: conn.name, team: clean(m.teamName, 40), conn: null, grace: null }, O: null },
+    const opts = GAMES[gameType].options ? GAMES[gameType].options(m.options) : null;       // opções do Arcade (tema, categoria, tópicos…)
+    const room = { code, captureRule, opts, game: GAMES[gameType].create(opts), seats: { X: { playerId: conn.playerId, name: conn.name, team: clean(m.teamName, 40), conn: null, grace: null }, O: null },
       spectators: new Set(), score: { X: 0, O: 0 }, matchNumber: 1, timeouts: {}, disconnected: null, finished: false,
       turnStartedAt: null, turnTimer: null, lastActive: Date.now(), createdAt: Date.now(), lastMove: null };
     if (gameType === 'checkers') room.game.captureRule = captureRule;
@@ -413,7 +417,7 @@ function attach(server, opts) {
     if (!room || conn.symbol === 'S') return;
     if (!room.game.winner) return conn.send({ type: 'game-info', message: 'A partida ainda não terminou.' });
     if (!room.seats.X || !room.seats.O) return conn.send({ type: 'game-info', message: 'O adversário já saiu da sala.' });
-    room.game = GAMES[room.game.type].create(); if (room.game.type === 'checkers') room.game.captureRule = room.captureRule; room.matchNumber++; room.finished = false; room.timeouts = {}; room.lastMove = null;
+    room.game = GAMES[room.game.type].create(room.opts); if (room.game.type === 'checkers') room.game.captureRule = room.captureRule; room.matchNumber++; room.finished = false; room.timeouts = {}; room.lastMove = null;
     armTurn(room); broadcast(room);
     for (const c of members(room)) if (c !== conn) c.send({ type: 'game-info', message: '🔁 Revanche iniciada.' });
   }
@@ -454,6 +458,20 @@ function attach(server, opts) {
   }, 60000);
   sweeper.unref();
 
+  // jogos com tempo próprio (Quiz): avança fases e perguntas no servidor
+  const ticker = setInterval(() => {
+    const now = Date.now();
+    for (const room of rooms.values()) {
+      const eng = GAMES[room.game.type];
+      if (!eng.tick || room.game.winner) continue;
+      const ready = !!(room.seats.X && room.seats.O && room.seats.X.conn && room.seats.O.conn && !room.disconnected);
+      let changed = false;
+      try { changed = eng.tick(room.game, now, { ready }); } catch (e) { log.error('[tick]', e.message); }
+      if (changed) { if (room.game.winner) finish(room, room.game.winner); broadcast(room); }
+    }
+  }, 400);
+  ticker.unref();
+
   function ranking() {
     const list = Object.values(stats).map(s => {
       const games = s.wins + s.losses + s.draws;
@@ -467,7 +485,7 @@ function attach(server, opts) {
     if (!s) return { name: fallbackName || 'Jogador', wins: 0, losses: 0, draws: 0, games: 0 };
     return { name: s.name, wins: s.wins, losses: s.losses, draws: s.draws, games: s.wins + s.losses + s.draws };
   }
-  function shutdown() { streaming.shutdown(); clearInterval(heartbeat); clearInterval(sweeper); for (const c of [...conns]) c.close(1001); }
+  function shutdown() { streaming.shutdown(); clearInterval(heartbeat); clearInterval(sweeper); clearInterval(ticker); for (const c of [...conns]) c.close(1001); }
   return { ranking, profile, shutdown, _rooms: rooms };
 }
 module.exports = { attach };
