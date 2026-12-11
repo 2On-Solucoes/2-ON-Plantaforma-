@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#060d15">
-  <meta name="description" content="2-ON GAMES: jogos multiplayer em tempo real — Damas, X Vs O, Pedra, Papel e Tesoura, Memória, Caça-palavras, Quiz e campeonatos.">
+  <meta name="description" content="2-ON GAMES: jogos multiplayer em tempo real — Damas, X Vs O, Pedra, Papel e Tesoura, Memória, Caça-palavras, Quiz, Puzzle e campeonatos.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>2-ON GAMES</title>
@@ -132,8 +132,16 @@
               <div class="lobby-game-card__footer"><button class="lobby-game-button" type="button" data-game="quiz">Jogar Quiz</button></div>
             </article>
 
+            <article class="lobby-game-card lobby-game-card--active">
+              <div class="lobby-game-card__top"><span>07</span><div class="lobby-game-icon">🧩</div></div>
+              <div class="lobby-status live"><i></i> Disponível agora</div>
+              <h3>Puzzle Duelo</h3>
+              <p>Os dois montam o mesmo quebra-cabeças ao mesmo tempo, com temas ou com uma foto tua. Ganha quem terminar primeiro.</p>
+              <div class="lobby-game-card__footer"><button class="lobby-game-button" type="button" data-game="puzzle">Jogar Puzzle</button></div>
+            </article>
+
             <article class="lobby-game-card">
-              <div class="lobby-game-card__top"><span>07</span><div class="lobby-game-icon">⚫⚪</div></div>
+              <div class="lobby-game-card__top"><span>08</span><div class="lobby-game-icon">⚫⚪</div></div>
               <div class="lobby-status soon"><i></i> Em preparação</div>
               <h3>Reversi</h3>
               <p>Controle o tabuleiro, capture peças e conquiste a maior pontuação.</p>
@@ -352,6 +360,7 @@
 <script src="vendor/qrcode.min.js"></script>
 <script src="damas-regras.js"></script>
 <script src="arcade.js"></script>
+<script src="puzzle.js"></script>
 <script src="games.js"></script>
 <script src="app-core.js"></script>
 </body>
