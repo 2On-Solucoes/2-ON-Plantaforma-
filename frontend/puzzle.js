@@ -7,6 +7,7 @@
   'use strict';
   var LABEL = 'Puzzle Duelo', TYPE = 'puzzle';
   var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var TH = [
     ['#ff6b6b', '#ffc15e', '#fff1c9', '#6d4fe0', '#4b34b5', '#2a1f78'],
     ['#0b3d91', '#2aa5d8', '#cdf3ff', '#0f7b8f', '#0a5a75', '#06344d'],
@@ -35,15 +36,20 @@
     '.pz-opt{margin:4px 0 12px;padding:12px;border:1px solid var(--border-strong,rgba(255,255,255,.12));border-radius:14px;display:grid;gap:10px;text-align:left}' +
     '.pz-opt[hidden]{display:none}' +
     '.pz-opt__title{font-weight:700}' +
-    '.pz-opt label{display:grid;gap:4px;font-size:.9em;color:var(--muted,#8b9cb3)}' +
-    '.pz-opt select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.12));background:var(--surface,#0f1c2a);color:var(--ink,#f4f7fb);font:inherit}' +
+    '.pz-picker{display:grid;gap:10px}' +
+    '.pz-opt label,.pz-next label{display:grid;gap:4px;font-size:.9em;color:var(--muted,#8b9cb3)}' +
+    '.pz-opt select,.pz-next select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border-strong,rgba(255,255,255,.12));background:var(--surface,#0f1c2a);color:var(--ink,#f4f7fb);font:inherit}' +
     '.pz-thumbs{display:flex;flex-wrap:wrap;gap:8px}' +
     '.pz-th{position:relative;padding:0;border-radius:12px;border:3px solid transparent;overflow:hidden;line-height:0;background:none;cursor:pointer}' +
     '.pz-th canvas{width:72px;height:72px}' +
     '.pz-th.on{border-color:var(--accent,#2ee59d)}' +
     '.pz-photo{padding:10px 14px;border-radius:12px;border:1px solid var(--border-strong,rgba(255,255,255,.12));background:var(--surface,#0f1c2a);color:var(--ink,#f4f7fb);font:inherit;cursor:pointer}' +
     '.pz-photo.on{border-color:var(--accent,#2ee59d)}' +
-    'body.puzzle-active #board{display:none!important}' +
+    'body.puzzle-active #board,body.puzzle-active #rematchBtn{display:none!important}' +
+    '.pz-next{display:grid;gap:10px;width:100%;padding:14px;border-radius:16px;border:1px solid var(--accent,#2ee59d);text-align:left}' +
+    '.pz-btn{padding:12px 16px;border-radius:12px;border:1px solid var(--border-strong,rgba(255,255,255,.12));background:var(--surface,#0f1c2a);color:var(--ink,#f4f7fb);font:inherit;font-weight:700;cursor:pointer}' +
+    '.pz-btn.pri{background:var(--accent,#2ee59d);color:var(--accent-ink,#03150f);border-color:transparent}' +
+    '.pz-btn:disabled{opacity:.5;cursor:default}' +
     '#puzzleStage{width:100%}' +
     '#puzzleStage[hidden]{display:none}' +
     '.pz-wrap{display:grid;gap:10px;justify-items:center}' +
@@ -87,44 +93,51 @@
     g.bezierCurveTo.apply(g, [].concat(P(.30, .29), P(.70, .29), P(.70, .17))); g.bezierCurveTo.apply(g, [].concat(P(.70, .10), P(.65, .05), P(.65, 0))); g.lineTo.apply(g, P(1, 0));
   }
 
+  /* ---------------- seletor de imagem (ao criar a sala e quando o vencedor escolhe a próxima ronda) ---------------- */
+  function buildPicker(model, cfg) {                           // model: { theme, size, photo, keep }
+    var box = el('div', 'pz-picker'), thumbsBox = el('div', 'pz-thumbs'), ths = [];
+    var photoBtn = el('button', 'pz-photo'), sizeLab = el('label', '', 'Tamanho'), sel = document.createElement('select');
+    var file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true; photoBtn.type = 'button';
+    if (cfg.ids) { thumbsBox.id = 'pzThumbs'; photoBtn.id = 'pzPhotoBtn'; file.id = 'pzFile'; sel.id = 'pzSize'; }
+    function mark() {
+      ths.forEach(function (b, i) { b.classList.toggle('on', i === model.theme && !model.photo && !model.keep); });
+      var has = !!model.photo, keep = !has && !!model.keep;
+      photoBtn.classList.toggle('on', has || keep);
+      photoBtn.textContent = has ? '📷 Foto escolhida ✓' : keep ? '📷 Foto atual ✓' : '📷 Usar uma foto';
+      sel.value = String(model.size);
+    }
+    function changed() { mark(); if (cfg.onChange) cfg.onChange(); }
+    TH.forEach(function (_, i) {
+      var b = el('button', 'pz-th'); b.type = 'button'; b.setAttribute('aria-label', 'Imagem ' + (i + 1));
+      b.appendChild(art(72, i)); b.onclick = function () { model.theme = i; model.photo = ''; model.keep = false; changed(); };
+      thumbsBox.append(b); ths.push(b);
+    });
+    [2, 3, 4, 5, 6].forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n + '×' + n + ' · ' + n * n + ' peças · ' + (n <= 2 ? 'muito grandes' : n === 3 ? 'grandes' : n === 4 ? 'médias' : 'pequenas'); sel.appendChild(o); });
+    sel.onchange = function () { model.size = Number(sel.value); changed(); };
+    photoBtn.onclick = function () { file.click(); };
+    file.onchange = function (e) {
+      var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () { model.photo = art(360, 0, img).toDataURL('image/jpeg', .6); model.keep = false; URL.revokeObjectURL(url); changed(); };
+      img.onerror = function () { URL.revokeObjectURL(url); };
+      img.src = url;
+    };
+    sizeLab.append(sel);
+    box.append(el('label', '', 'Imagem'), thumbsBox, photoBtn, file, sizeLab);
+    mark();
+    return { el: box, mark: mark };
+  }
+
   /* ---------------- 1) escolha da imagem e do tamanho ao criar a sala ---------------- */
-  var thumbs = [];
   function ensurePanel() {
     var p = $('puzzleOptions');
     if (p) return p;
     var grid = document.querySelector('#lobbyForm .lobby-entry__grid');
     if (!grid) return null;
-    p = document.createElement('div'); p.id = 'puzzleOptions'; p.className = 'pz-opt'; p.hidden = true;
-    p.innerHTML = '<span class="pz-opt__title">Opções do puzzle</span><label>Imagem</label><div class="pz-thumbs" id="pzThumbs"></div>' +
-      '<button type="button" class="pz-photo" id="pzPhotoBtn">📷 Usar uma foto</button><input id="pzFile" type="file" accept="image/*" hidden>' +
-      '<label>Tamanho<select id="pzSize"></select></label>';
+    p = el('div', 'pz-opt'); p.id = 'puzzleOptions'; p.hidden = true;
+    p.append(el('span', 'pz-opt__title', 'Opções do puzzle'), buildPicker(opts, { ids: true, onChange: saveOpts }).el);
     grid.parentNode.insertBefore(p, grid.nextSibling);
-    var box = p.querySelector('#pzThumbs');
-    TH.forEach(function (_, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'pz-th'; b.setAttribute('aria-label', 'Imagem ' + (i + 1));
-      b.appendChild(art(72, i)); b.onclick = function () { opts.theme = i; opts.photo = ''; saveOpts(); mark(); };
-      box.appendChild(b); thumbs.push(b);
-    });
-    var sel = p.querySelector('#pzSize');
-    [2, 3, 4, 5, 6].forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n + '×' + n + ' · ' + n * n + ' peças · ' + (n <= 2 ? 'muito grandes' : n === 3 ? 'grandes' : n === 4 ? 'médias' : 'pequenas'); sel.appendChild(o); });
-    sel.onchange = function () { opts.size = Number(sel.value); saveOpts(); };
-    var file = p.querySelector('#pzFile');
-    p.querySelector('#pzPhotoBtn').onclick = function () { file.click(); };
-    file.onchange = function (e) {
-      var f = e.target.files[0]; e.target.value = ''; if (!f) return;
-      var url = URL.createObjectURL(f), img = new Image();
-      img.onload = function () { opts.photo = art(360, 0, img).toDataURL('image/jpeg', .6); URL.revokeObjectURL(url); saveOpts(); mark(); };
-      img.onerror = function () { URL.revokeObjectURL(url); };
-      img.src = url;
-    };
-    mark();
     return p;
-  }
-  function mark() {
-    var p = $('puzzleOptions'); if (!p) return;
-    thumbs.forEach(function (b, i) { b.classList.toggle('on', i === opts.theme && !opts.photo); });
-    var ph = p.querySelector('#pzPhotoBtn'); ph.classList.toggle('on', !!opts.photo); ph.textContent = opts.photo ? '📷 Foto escolhida ✓' : '📷 Usar uma foto';
-    p.querySelector('#pzSize').value = String(opts.size);
   }
   function refreshPanel() {
     var l = $('selectedGameLabel'), p = ensurePanel();
@@ -184,7 +197,6 @@
 
   var sendMove = function (o) { if (ps.ws && ps.ws.readyState === 1) ps.ws.send(JSON.stringify(o)); };
   var serverNow = function () { return Date.now() + ps.skew; };
-  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var nameOf = function (s) { return (ps.S.names && ps.S.names[s]) || (s === 'X' ? 'Jogador X' : 'Jogador O'); };
   var hue = function (n) { return 'hsl(' + ([].slice.call(String(n)).reduce(function (s, c) { return s + c.charCodeAt(0) * 7; }, 0) % 360) + ',65%,48%)'; };
 
@@ -221,7 +233,7 @@
     wrap.append(hud, msg);
     cur.area = null;
     if (!ps.spec) { cur.area = el('div'); cur.area.id = 'pzArea'; wrap.append(cur.area); }
-    stage.append(wrap);
+    stage.append(wrap); cur.wrap = wrap;
     timer = setInterval(tick, 250);
     update();
     if (ps.spec) return;
@@ -290,7 +302,41 @@
     });
     if (cur.S.winner) cur.pcs.forEach(function (p) { p.el.classList.add('lock'); });
   }
-  function tick() { if (!cur) return; reconcile(); updateClock(); }
+  // No fim da ronda, quem ganhou escolhe a imagem/tamanho da próxima (ou continua com a mesma); o outro espera.
+  function renderNext() {
+    var S = cur.S, a = S.arcade;
+    if (!S.winner || ps.spec) return;
+    if (cur.nextBuilt) { refreshNext(); return; }
+    cur.nextBuilt = true; cur.winAt = Date.now();
+    var box = el('div', 'pz-next'); box.id = 'pzNext';
+    if (S.winner === ps.sym) {
+      cur.nextSel = { theme: a.theme, size: a.size, photo: '', keep: !!a.hasPhoto };
+      var go = el('button', 'pz-btn pri', 'Começar com esta escolha'), same = el('button', 'pz-btn', 'Continuar com a mesma');
+      go.id = 'pzNextGo'; same.id = 'pzNextSame'; go.type = same.type = 'button';
+      go.onclick = function () {
+        go.disabled = same.disabled = true; var m = cur.nextSel;
+        sendMove({ type: 'game-move', next: { theme: m.theme, size: m.size, photo: m.photo, keep: !!m.keep } });
+        sendMove({ type: 'game-reset' });
+      };
+      same.onclick = function () { go.disabled = same.disabled = true; sendMove({ type: 'game-reset' }); };
+      box.append(el('b', '', '🏆 Ganhaste! Escolhe a imagem da próxima ronda'), buildPicker(cur.nextSel, {}).el, go, same);
+    } else {
+      var msg = el('p', 'pz-msg'); msg.id = 'pzNextMsg';
+      var rm = el('button', 'pz-btn pri', 'Revanche'); rm.id = 'pzNextGo'; rm.type = 'button'; rm.hidden = true;
+      rm.onclick = function () { rm.disabled = true; sendMove({ type: 'game-reset' }); };
+      box.append(msg, rm);
+    }
+    cur.wrap.append(box);
+    refreshNext();
+  }
+  function refreshNext() {
+    if (!cur || !cur.nextBuilt || cur.S.winner === ps.sym) return;
+    var S = cur.S, a = S.arcade, msg = $('pzNextMsg'), go = $('pzNextGo');
+    var ready = a.next || Date.now() - cur.winAt > 20000;       // se o vencedor demorar, podes pedir a revanche na mesma
+    if (msg) msg.textContent = a.next ? '✅ ' + nameOf(S.winner) + ' escolheu a próxima imagem.' : ready ? 'Podes pedir a revanche.' : '⏳ ' + nameOf(S.winner) + ' está a escolher a imagem da próxima ronda…';
+    if (go) go.hidden = !ready;
+  }
+  function tick() { if (!cur) return; reconcile(); updateClock(); refreshNext(); }
   function updateClock() {
     var S = cur.S, a = S.arcade, tb = $('pzTime'), now = serverNow();
     var playing = a.phase === 'play', started = playing && now >= a.startedAt;
@@ -320,7 +366,7 @@
         pg.append(r);
       });
     }
-    reconcile(); updateClock();
+    reconcile(); updateClock(); renderNext();
   }
 
   // Estado do sistema: aqui ninguém tem "vez"; é uma corrida.
