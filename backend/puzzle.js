@@ -7,6 +7,7 @@
  *  - que peças cada jogador já colocou (cada peça só conta uma vez, a um ritmo humano);
  *  - quem terminou primeiro. Cada jogador só vê o progresso do outro, nunca as peças.
  * A foto escolhida é enviada a cada jogador uma só vez (não vai em todas as atualizações).
+ * No fim de cada ronda, QUEM GANHOU escolhe a imagem/tamanho da próxima (ou continua com a mesma).
  */
 'use strict';
 const crypto = require('crypto');
@@ -31,11 +32,20 @@ const puzzle = {
       type: 'puzzle', size: o.size, theme: o.theme, photo: o.photo, seed: crypto.randomInt(1e9),
       phase: 'wait', startedAt: 0, finishedAt: null,
       done: { X: Array(n).fill(false), O: Array(n).fill(false) }, placed: { X: 0, O: 0 }, last: { X: 0, O: 0 },
-      photoSent: {}, turn: null, winner: null
+      photoSent: {}, roomOpts: opts || null, nextSet: false, turn: null, winner: null   // roomOpts: as opções da sala (a próxima ronda usa-as)
     };
   },
   move(g, sym, m) {
-    if (g.winner) return bad('A partida já terminou.');
+    if (g.winner) {
+      // depois do fim, só o vencedor pode escolher a imagem da próxima ronda
+      if (m && m.next && typeof m.next === 'object' && sym === g.winner && g.roomOpts && !g.nextSet) {
+        const o = puzzle.options(m.next);
+        if (m.next.keep) o.photo = g.roomOpts.photo || '';                       // continuar com a mesma foto
+        Object.assign(g.roomOpts, o); g.nextSet = true;
+        return { ok: true, last: null };
+      }
+      return bad('A partida já terminou.');
+    }
     const now = Date.now();
     if (g.phase !== 'play' || now < g.startedAt) return bad('O puzzle ainda não começou.');
     const n = g.size * g.size, i = m && m.piece;
@@ -56,7 +66,7 @@ const puzzle = {
     const player = sym === 'X' || sym === 'O';
     const out = {
       size: g.size, theme: g.theme, hasPhoto: !!g.photo, seed: g.seed, phase: g.phase, startedAt: g.startedAt, finishedAt: g.finishedAt,
-      placed: g.placed, mine: player ? g.done[sym].map((d, i) => (d ? i : -1)).filter(i => i >= 0) : []
+      next: g.nextSet, placed: g.placed, mine: player ? g.done[sym].map((d, i) => (d ? i : -1)).filter(i => i >= 0) : []
     };
     if (g.photo && player && !g.photoSent[sym]) { g.photoSent[sym] = true; out.photo = g.photo; }   // a foto só vai uma vez a cada jogador
     return out;
