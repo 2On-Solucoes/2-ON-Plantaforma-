@@ -1,8 +1,8 @@
 /* 2 ON — Service Worker (PWA) */
-const CACHE = '2on-v7';
+const CACHE = '2on-v8';
 const PRECACHE = [
   './', './index.html', './home.css', './home.js', './app-core.js',
-  './games.html', './games.css', './games.js', './mystery.html', './mystery.css', './mystery.js',
+  './games.html', './games.css', './games.js', './games-lab.html', './games-lab.css', './games-lab.js', './mystery.html', './mystery.css', './mystery.js',
   './assets/mystery/farol.svg', './assets/mystery/mansao.svg', './assets/mystery/comboio.svg',
   './assets/mystery/farol-arquivo.svg', './assets/mystery/farol-carta.svg',
   './assets/mystery/mansao-salao.svg', './assets/mystery/mansao-jardim.svg',
