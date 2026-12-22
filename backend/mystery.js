@@ -119,7 +119,7 @@ function createMysteryService({log=console}={}) {
       : Object.entries(room.teamProgress).map(([team,p]) => ({id:team,name:room.teamNames[team],team,clues:p.clues.length,online:[...room.members.values()].some(m=>m.team===team&&m.conn),penalty:p.penalty}));
     return {
       roomCode:room.code, mode:room.mode, caseId:room.caseData.id, caseTitle:room.caseData.title,
-      synopsis:room.caseData.synopsis, intro:room.caseData.intro, chronology:room.caseData.chronology,
+      synopsis:room.caseData.synopsis, intro:room.caseData.intro, chronology:room.caseData.chronology, sceneImage:room.caseData.sceneImage, totalStages:room.caseData.stages.length,
       suspects:room.caseData.suspects, status:room.status, ownerId:room.ownerId,
       players:[...room.members.values()].map(m=>({id:m.playerId,name:m.name,team:m.team,online:!!m.conn})),
       teamNames:room.teamNames, standings, self:{id:playerId,team:member?.team||null},
