@@ -299,7 +299,11 @@ function createMysteryService({log=console}={}) {
   }
   function onClose(conn) {
     const room=rooms.get(conn.mysteryRoomCode),member=room&&room.members.get(conn.playerId);
-    if(member&&member.conn===conn){member.conn=null;room.lastActive=Date.now();sendState(room);}
+    if(member&&member.conn===conn){
+      member.conn=null;room.lastActive=Date.now();
+      if(room.ownerId===conn.playerId){const next=[...room.members.values()].find(m=>m.conn);if(next)room.ownerId=next.playerId;}
+      sendState(room);
+    }
     conn.mysteryRoomCode=null;
   }
   function handle(conn,m) {
