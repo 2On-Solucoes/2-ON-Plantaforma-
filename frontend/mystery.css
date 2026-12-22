@@ -169,3 +169,54 @@ footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
 @media(min-width:760px){
  .lobby-grid>.panel{padding:20px}
 }
+
+
+/* Uploaded lobby concept — compact single-panel entry flow */
+.lobby-home{max-width:620px;margin:0 auto}
+.top{padding:5px 2px 12px;border-bottom:1px solid #ffffff1c}
+.top .brand{font-size:.9rem;letter-spacing:.02em;text-decoration:none;color:#e8b865}
+.top .status{font-size:.78rem}
+.hero{height:232px;min-height:0;display:flex;align-items:flex-start;position:relative;margin:12px 0 0;padding:25px 24px 24px;border:0;border-radius:18px 18px 0 0;background:radial-gradient(circle at 82% 38%,rgba(232,184,101,.34),transparent 190px),linear-gradient(180deg,#0b1724,#24465c);box-shadow:none}
+.hero:after{display:none}
+.hero-copy{position:relative;z-index:1;width:min(75%,330px);margin-top:22px}
+.hero .kicker{font-size:.68rem;letter-spacing:.15em}
+.hero h1{font:700 clamp(1.9rem,7vw,2.35rem)/1.18 Georgia,serif;color:#f2d08a;margin:9px 0 8px}
+.hero p{font-size:.95rem;line-height:1.5;color:#e1e7e9;margin:0}
+.hero-art{position:absolute;right:8px;bottom:0;width:112px;height:170px;opacity:.9}
+.hero-art svg{display:block;width:100%;height:100%}
+.lobby-shell{position:relative;margin-top:-23px;padding:22px 20px 24px;border-radius:24px 24px 16px 16px;background:#142838;border:1px solid #ffffff16;box-shadow:0 20px 45px #0005}
+.name-field{display:grid;gap:8px;margin:0 0 17px;color:#bccad6;font-size:.88rem;font-weight:700}
+.name-field input{height:52px;border-radius:14px;border:1px solid #4a6478;background:#0b1a28;color:#f4ecdc;padding:0 15px;font:400 1rem inherit}
+.name-field input::placeholder{color:#90a4b5}
+.name-field input:focus,.lobby-forms input:focus,.lobby-forms select:focus{outline:none;border-color:#e8b865;box-shadow:0 0 0 3px #e8b86535}
+.lobby-tabs{display:flex;gap:4px;padding:4px;margin:0 0 15px;border-radius:24px;background:#0b1a28}
+.lobby-tab{flex:1;min-width:0;height:44px;border:0;border-radius:22px;background:transparent;color:#aebfca;font:700 .9rem Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.lobby-tab.active{background:linear-gradient(135deg,#f2d08a,#d89c45);color:#20180a;box-shadow:0 4px 14px #d89c4533}
+.lobby-tab:focus-visible{outline:2px solid #f2d08a;outline-offset:2px}
+.lobby-forms>.panel{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.lobby-forms .field{gap:8px;margin:0 0 15px;color:#bccad6;font-size:.88rem;font-weight:600}
+.lobby-forms .field label{font-size:.88rem;color:#bccad6}
+.lobby-forms input,.lobby-forms select{height:52px;min-height:52px;border-radius:14px;border:1px solid #4a6478;background:#0b1a28;color:#f4ecdc;padding:0 15px;font:400 1rem Inter,system-ui,sans-serif}
+.lobby-forms input::placeholder{color:#90a4b5}
+.mode-guidance{display:block;margin-top:8px;padding:0;border:0;background:transparent;color:#aebfca;font-size:.8rem;font-weight:400;line-height:1.45}
+.lobby-forms .field-hint{color:#90a4b5;font-size:.78rem;font-weight:400;line-height:1.45;margin-top:0}
+.lobby-forms .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;margin:8px 0 0;border:0;border-radius:28px;background:linear-gradient(135deg,#f2d08a,#d89c45);color:#20180a;font:700 1rem Inter,system-ui,sans-serif;box-shadow:0 8px 24px #d89c4533;transition:transform .15s,filter .15s}
+.lobby-forms .go:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.lobby-forms .go:active{transform:scale(.985)}
+.lobby-forms .go:disabled{opacity:.72;cursor:wait;transform:none}
+#lobbyNotice{min-height:1.4em;margin:12px 0 0;padding:0 2px;font-size:.83rem}
+#lobbyNotice:empty{display:none}
+#joinPanel[hidden]{display:none!important}
+@media(max-width:600px){
+ .wrap{width:100%;padding:8px 12px 32px}
+ .top{padding:4px 2px 10px}
+ .hero{height:232px;margin-top:10px;padding:22px 18px}
+ .hero-copy{width:76%;margin-top:25px}
+ .hero h1{font-size:2rem}
+ .hero p{font-size:.9rem}
+ .hero-art{right:0;width:104px;height:160px}
+ .lobby-shell{padding:21px 18px 23px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lobby-tab,.lobby-forms .go{transition:none}
+}
