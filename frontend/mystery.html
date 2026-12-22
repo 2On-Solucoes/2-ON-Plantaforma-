@@ -28,6 +28,41 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:var(--gold)}.wrap
 .chat{display:grid;gap:8px}.chatlog{height:150px;overflow:auto;background:#081722;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:.85rem}.chatlog p{margin:4px 0}.chatform{display:flex;gap:6px}.chatform input{min-width:0}.tiny{font-size:.8rem;color:var(--muted)}#notice{min-height:1.4em;color:var(--red);margin:10px 0}#notice.good{color:var(--green)}
 footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+ 
+/* Cinematic investigation experience */
+.hero{background:linear-gradient(90deg,#081522ee 0%,#0b1a29c9 55%,#0b1a2970),url('./assets/mystery/farol.svg') center/cover;border-radius:8px}
+.panel{border-radius:12px;box-shadow:0 18px 44px #0005}
+.scene-frame{position:relative;overflow:hidden;margin:18px 0 12px;border:1px solid #e7b85c55;border-radius:12px;background:#091521;min-height:190px;aspect-ratio:16/7;box-shadow:0 18px 40px #0007}
+.scene-frame img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.85);transition:opacity .35s ease}
+.scene-frame:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#07111bf2);pointer-events:none}
+.scene-caption{position:absolute;z-index:1;left:clamp(14px,3vw,28px);right:14px;bottom:14px}
+.scene-caption small{color:#f2d28e;letter-spacing:.16em;text-transform:uppercase;font-weight:800;font-size:.68rem}
+.scene-caption h2{font:700 clamp(1.25rem,3.8vw,2rem) Georgia,serif;margin:.25rem 0 0;text-shadow:0 2px 12px #000}
+.story-card{border-left:3px solid var(--gold);background:linear-gradient(110deg,#1a3040,#102231);padding:16px 18px;margin:12px 0 18px}
+.story-card p{margin:0;color:#f1eadc;line-height:1.75;font-size:1rem;white-space:pre-line}
+.dialogue{display:grid;gap:8px;margin-top:14px}
+.dialogue-line{padding:10px 13px;background:#091722a8;border:1px solid #ffffff18;border-radius:7px;color:#cbd7dc;font-size:.91rem}
+.dialogue-line b{color:#f0cb81;margin-right:7px}
+.challenge-prompt{font-size:1.02rem;color:#f4e8cf!important;font-weight:650;margin:14px 0}
+.side-panel{display:grid;gap:0;padding:8px 16px}
+.side-panel details{padding:13px 2px;border-bottom:1px solid #ffffff18}
+.side-panel details:last-child{border-bottom:0}
+.side-panel summary{cursor:pointer;font-family:Georgia,serif;font-weight:700;color:#f0d49c;padding:4px 0}
+.side-panel .evidence{margin-top:12px}
+.side-panel .chatlog{margin-top:12px}
+.side-panel .chatform{margin-top:8px}
+.dossier-toggle{margin-top:14px;border:1px solid #ffffff1b;border-radius:8px;padding:10px 12px}
+.dossier-toggle summary{cursor:pointer;color:#e8c986;font-weight:700}
+.dossier-toggle .evidence,.dossier-toggle .tiny{margin-top:10px}
+.room-code{border-radius:6px}
+.badge{border-radius:5px}
+.item,.choice,.btn{border-radius:8px}
+.item{min-height:100px;background:linear-gradient(145deg,#1a3546,#102331)}
+.item .emoji{font-size:2rem}
+.item.found{outline:2px solid var(--green)}
+.progress span{border-radius:2px}
+@media(max-width:600px){.scene-frame{aspect-ratio:4/3}.scene-frame img{object-position:center}.scene-caption{bottom:10px}.story-card{padding:13px}.wrap{width:min(100% - 18px,980px)}}
+
 </style>
 </head>
 <body>
@@ -45,7 +80,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
       <button id="createRoom" class="btn primary">Criar sala privada</button>
     </section>
     <section class="panel"><h2>Entrar numa sala</h2>
-      <div class="field"><label for="joinName">Nome do detective</label><input id="joinName" maxlength="24" placeholder="O teu nome"></div>
+      
       <div class="field"><label for="roomCode">Código da sala</label><input id="roomCode" maxlength="6" placeholder="Ex.: K7M2Q" autocapitalize="characters" autocomplete="off"></div>
       <div class="field"><label for="joinTeam">Equipa (apenas no modo equipas)</label><select id="joinTeam"><option value="A">Equipa A</option><option value="B">Equipa B</option></select></div>
       <button id="joinRoom" class="btn">Entrar com código</button>
@@ -59,13 +94,13 @@ footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
   <div class="columns">
     <div>
       <section class="panel" id="lobbyPanel"><h2>Equipa de investigação</h2><p id="intro"></p><div id="players" class="players"></div><div class="actions"><button id="startGame" class="btn primary">Iniciar investigação</button><button id="leaveRoom" class="btn danger">Sair da sala</button></div><p class="tiny" id="lobbyHint">A aguardar participantes…</p></section>
-      <section class="panel hidden" id="gamePanel"><div class="room-head"><div><span id="stageLabel" class="badge">Pista 1/5</span><h2 id="challengeTitle"></h2></div><div class="room-code" id="clock">0:00</div></div><div class="progress" id="stageProgress"></div><p id="challengePrompt"></p><div id="challengeArea" class="challenge"></div><div id="notice" role="status" aria-live="polite"></div><h3>Provas recolhidas</h3><div id="evidence" class="evidence"></div><button id="showChronology" class="btn ghost">Consultar cronologia</button><div id="chronology" class="tiny hidden"></div></section>
+      <section class="panel hidden" id="gamePanel"><div class="room-head"><div><span id="stageLabel" class="badge">Pista 1/5</span><h2 id="challengeTitle"></h2></div><div class="room-code" id="clock">0:00</div></div><div class="progress" id="stageProgress"></div><div class="scene-frame"><img id="sceneImage" src="./assets/mystery/farol.svg" alt="Ilustração do local da investigação"><div class="scene-caption"><small id="sceneLocation">CENA DA INVESTIGAÇÃO</small><h2 id="sceneChapter">A verdade está escondida</h2></div></div><section id="storyCard" class="story-card"><p id="storyText"></p><div id="dialogue" class="dialogue"></div></section><p id="challengePrompt" class="challenge-prompt"></p><div id="challengeArea" class="challenge"></div><div id="notice" role="status" aria-live="polite"></div><details class="dossier-toggle"><summary>📁 Dossiê de provas (<span id="evidenceCount">0</span>)</summary><div id="evidence" class="evidence"></div></details><details class="dossier-toggle"><summary>🕰️ Consultar cronologia</summary><div id="chronology" class="tiny"></div></details></section>
       <section class="panel hidden" id="finishPanel"><span class="badge">INVESTIGAÇÃO CONCLUÍDA</span><h2 id="finishTitle"></h2><p id="finishText"></p><div class="actions"><button id="backArchive" class="btn primary">Voltar ao arquivo</button></div></section>
     </div>
-    <aside class="grid" style="align-content:start">
-      <section class="panel"><h3>Classificação</h3><div id="standings" class="evidence"></div></section>
-      <section class="panel chat"><h3>Comunicação da equipa</h3><div id="chatlog" class="chatlog" aria-live="polite"></div><form id="chatform" class="chatform"><input id="chatText" maxlength="240" placeholder="Enviar mensagem…" aria-label="Mensagem"><button class="btn" type="submit">Enviar</button></form></section>
-      <section class="panel"><h3>Suspeitos</h3><div id="suspects" class="evidence"></div></section>
+    <aside class="panel side-panel">
+      <details open><summary>🏆 Classificação</summary><div id="standings" class="evidence"></div></details>
+      <details><summary>💬 Comunicação da equipa</summary><div class="chat"><div id="chatlog" class="chatlog" aria-live="polite"></div><form id="chatform" class="chatform"><input id="chatText" maxlength="240" placeholder="Enviar mensagem…" aria-label="Mensagem"><button class="btn" type="submit">Enviar</button></form></div></details>
+      <details><summary>🕵️ Pessoas envolvidas</summary><div id="suspects" class="evidence"></div></details>
     </aside>
   </div>
 </section>
@@ -77,7 +112,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
 let ws=null,token=LS.get('2on_session_token')||'',playerId=LS.get('2on_player_id')||'',name=LS.get('2on_player_name')||'',roomCode=LS.get('2on_mystery_room')||'',authed=false,state=null,clockOffset=0,reconnectTimer=null,clockTimer=null;
-$('playerName').value=name;$('joinName').value=name;
+$('playerName').value=name;
 function notice(text,good=false){$('notice').textContent=text;$('notice').classList.toggle('good',good)}
 function setConnection(text,online){$('connection').textContent=text;$('connection').classList.toggle('online',online)}
 async function initSession(){
@@ -114,21 +149,26 @@ function render(){
  $('startGame').classList.toggle('hidden',state.status!=='lobby'||state.ownerId!==playerId);
  $('lobbyPanel').classList.toggle('hidden',state.status!=='lobby');$('gamePanel').classList.toggle('hidden',state.status!=='playing');$('finishPanel').classList.toggle('hidden',state.status!=='finished');
  $('lobbyHint').textContent=state.mode==='race'?'A corrida individual começa com pelo menos dois detectives.':state.mode==='teams'?'A equipa A e a equipa B precisam de pelo menos um membro.':'Todos os participantes partilham as mesmas provas.';
- $('standings').innerHTML=state.standings.map(s=>'<article><b>'+esc(s.name)+'</b><p>'+s.clues+'/5 provas · '+s.penalty+'s penalização · '+(s.online?'online':'offline')+'</p></article>').join('');
+ $('standings').innerHTML=state.standings.map(s=>'<article><b>'+esc(s.name)+'</b><p>'+s.clues+'/'+(state.totalStages||8)+' provas · '+s.penalty+'s de penalização · '+(s.online?'online':'offline')+'</p></article>').join('');
  $('suspects').innerHTML=state.suspects.map(s=>'<article><b>'+esc(s.name)+'</b><p>'+esc(s.role)+'</p></article>').join('');
  if(state.status==='playing')renderGame();
  if(state.status==='finished')renderFinish();
 }
 function renderGame(){
  const p=state.progress,c=state.challenge;
- $('stageLabel').textContent=p.stage>=5?'Acusação final':'Pista '+(p.stage+1)+'/5';
+ $('stageLabel').textContent=p.stage>=(state.totalStages||8)?'Acusação final':'Capítulo '+(p.stage+1)+'/'+(state.totalStages||8);
  $('challengeTitle').textContent=c?c.title:'Acusação final';$('challengePrompt').textContent=c?c.prompt:'Reúne as provas e identifica a pessoa responsável.';
- $('stageProgress').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(i<p.stage?'on':'')+'"></span>').join('');
- $('evidence').innerHTML=p.clues.map((v,i)=>'<article><b>Prova '+(i+1)+' — '+esc(v.title)+'</b><p>'+esc(v.text)+'</p></article>').join('')||'<p class="tiny">Ainda não recolheste provas.</p>';
+ $('stageProgress').innerHTML=Array.from({length:state.totalStages||8},(_,i)=>'<span class="'+(i<p.stage?'on':'')+'"></span>').join('');
+ $('evidenceCount').textContent=p.clues.length;$('evidence').innerHTML=p.clues.map((v,i)=>'<article><b>Prova '+(i+1)+' — '+esc(v.title)+'</b><p>'+esc(v.text)+'</p></article>').join('')||'<p class="tiny">Ainda não recolheste provas.</p>';
  $('chronology').innerHTML=state.chronology.map(x=>'<p>'+esc(x)+'</p>').join('');
+ $('sceneImage').src=state.sceneImage||'./assets/mystery/farol.svg';$('sceneImage').alt='Cenário ilustrado de '+state.caseTitle;
+ $('sceneLocation').textContent=c?.scene||'DOSSIÊ FINAL';$('sceneChapter').textContent=c?.title||'A acusação final';
+ $('storyCard').classList.toggle('hidden',!c);
+ $('storyText').textContent=c?.narrative||'';
+ $('dialogue').innerHTML=(c?.dialogue||[]).map(d=>'<div class="dialogue-line"><b>'+esc(d.name)+'</b>'+esc('“'+d.text+'”')+'</div>').join('');
  clearInterval(clockTimer);const tick=()=>{const sec=Math.max(0,Math.floor((Date.now()+clockOffset-state.startedAt)/1000)+(p.penalty||0));$('clock').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};tick();clockTimer=setInterval(tick,1000);
  const box=$('challengeArea');box.innerHTML='';
- if(!c){state.suspects.forEach(s=>{const b=document.createElement('button');b.className='choice';b.textContent='Acusar: '+s.name;b.onclick=()=>send({type:'mystery-accuse',suspectId:s.id});box.append(b)});return}
+ if(!c){const intro=document.createElement('p');intro.textContent='Reúne as provas, compara os testemunhos e escolhe quem está por trás do mistério.';box.append(intro);state.suspects.forEach(s=>{const b=document.createElement('button');b.className='choice';b.textContent='Apresentar acusação: '+s.name;b.onclick=()=>send({type:'mystery-accuse',suspectId:s.id});box.append(b)});return}
  if(c.type==='search'||c.type==='detail'){
   const found=new Set(c.found||p.objectsFound||[]);const grid=document.createElement('div');grid.className='items';
   c.items.forEach(it=>{const b=document.createElement('button');b.className='item'+(found.has(it.id)?' found':'');b.disabled=found.has(it.id);b.innerHTML='<span class="emoji">'+esc(it.icon)+'</span><small>'+esc(it.label)+'</small>';b.onclick=()=>send({type:'mystery-action',action:'object',id:it.id});grid.append(b)});box.append(grid);
@@ -145,7 +185,7 @@ function renderFinish(){
 }
 function appendChat(m){const p=document.createElement('p');p.textContent=(m.name||'Detective')+': '+(m.text||'');$('chatlog').append(p);$('chatlog').scrollTop=$('chatlog').scrollHeight}
 $('createRoom').onclick=()=>{name=$('playerName').value.trim()||'Detective';LS.set('2on_player_name',name);if(send({type:'mystery-create',name,caseId:$('caseId').value,mode:$('mode').value,teamA:$('teamA').value,teamB:$('teamB').value}))notice('A criar sala…',true)};
-$('joinRoom').onclick=()=>{name=$('joinName').value.trim()||'Detective';LS.set('2on_player_name',name);const code=$('roomCode').value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){notice('Introduz um código válido de seis caracteres.');return}send({type:'mystery-join',name,roomCode:code,team:$('joinTeam').value})};
+$('joinRoom').onclick=()=>{name=$('playerName').value.trim()||'Detective';LS.set('2on_player_name',name);const code=$('roomCode').value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){notice('Introduz um código válido de seis caracteres.');return}send({type:'mystery-join',name,roomCode:code,team:$('joinTeam').value})};
 $('startGame').onclick=()=>send({type:'mystery-start'});
 $('leaveRoom').onclick=()=>send({type:'mystery-leave'});
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(state.roomCode);notice('Código copiado.',true)}catch{notice('Código da sala: '+state.roomCode)}};
