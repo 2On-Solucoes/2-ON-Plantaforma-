@@ -20,6 +20,11 @@ assert.match(js, /function updateModeFields\(/, 'mode changes simplify team fiel
 assert.match(js, /finishLobbyAction\(/, 'failed or successful requests reset button state');
 assert.match(css, /prefers-reduced-motion:reduce/, 'animations respect reduced-motion settings');
 assert.match(sw, /2on-v5/, 'service-worker cache is versioned');
+const ids = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]));
+const references = [...js.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)].map(match => match[1]);
+const missing = [...new Set(references.filter(id => !ids.has(id)))];
+assert.deepEqual(missing, [], 'every static DOM reference must exist in the HTML');
+
 assert.match(sw, /mystery\.css/);
 assert.match(sw, /mystery\.js/);
 console.log('Mystery lobby UI regression checks: PASS');
