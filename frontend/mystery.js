@@ -178,7 +178,7 @@ $('joinRoom').onclick=async()=>{
 $('startGame').onclick=()=>send({type:'mystery-start'});
 $('leaveRoom').onclick=()=>send({type:'mystery-leave'});
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(state.roomCode);notice('Código copiado.',true)}catch{notice('Código da sala: '+state.roomCode)}};
-$('showChronology').onclick=()=>$('chronology').classList.toggle('hidden');
+// A cronologia usa o elemento nativo <details>; não precisa de handler JavaScript.
 $('chatform').onsubmit=e=>{e.preventDefault();const text=$('chatText').value.trim();if(text){send({type:'mystery-chat',text});$('chatText').value=''}};
 $('backArchive').onclick=()=>{send({type:'mystery-leave'});showHome()};
 $('roomCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase());
