@@ -83,6 +83,13 @@ const CASES = [
   }
 ];
 
+const CHAPTER_ART = {
+  'farol-001':['./assets/mystery/farol.svg','./assets/mystery/farol-arquivo.svg','./assets/mystery/farol-carta.svg'],
+  'mansion-002':['./assets/mystery/mansao.svg','./assets/mystery/mansao-salao.svg','./assets/mystery/mansao-jardim.svg'],
+  'train-003':['./assets/mystery/comboio.svg','./assets/mystery/comboio-compartimento.svg','./assets/mystery/comboio-cartas.svg']
+};
+for(const mysteryCase of CASES) mysteryCase.stages.forEach((stage,index)=>{stage.sceneImage=CHAPTER_ART[mysteryCase.id][index%3];});
+
 const clone = value => JSON.parse(JSON.stringify(value));
 const cross = (board, index) => {
   const row = Math.floor(index / 3), col = index % 3;
