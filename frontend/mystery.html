@@ -161,7 +161,7 @@ function renderGame(){
  $('stageProgress').innerHTML=Array.from({length:state.totalStages||8},(_,i)=>'<span class="'+(i<p.stage?'on':'')+'"></span>').join('');
  $('evidenceCount').textContent=p.clues.length;$('evidence').innerHTML=p.clues.map((v,i)=>'<article><b>Prova '+(i+1)+' — '+esc(v.title)+'</b><p>'+esc(v.text)+'</p></article>').join('')||'<p class="tiny">Ainda não recolheste provas.</p>';
  $('chronology').innerHTML=state.chronology.map(x=>'<p>'+esc(x)+'</p>').join('');
- $('sceneImage').src=state.sceneImage||'./assets/mystery/farol.svg';$('sceneImage').alt='Cenário ilustrado de '+state.caseTitle;
+ $('sceneImage').src=c?.sceneImage||state.sceneImage||'./assets/mystery/farol.svg';$('sceneImage').alt='Cenário ilustrado de '+state.caseTitle;
  $('sceneLocation').textContent=c?.scene||'DOSSIÊ FINAL';$('sceneChapter').textContent=c?.title||'A acusação final';
  $('storyCard').classList.toggle('hidden',!c);
  $('storyText').textContent=c?.narrative||'';
