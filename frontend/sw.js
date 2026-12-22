@@ -1,5 +1,5 @@
 /* 2 ON — Service Worker (PWA) */
-const CACHE = '2on-v10';
+const CACHE = '2on-v11';
 const PRECACHE = [
   './', './index.html', './home.css', './home.js', './app-core.js',
   './games.html', './games.css', './games.js', './games-lab.html', './games-lab.css', './games-lab.js', './mystery.html', './mystery.css', './mystery.js',
