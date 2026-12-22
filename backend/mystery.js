@@ -292,7 +292,7 @@ function createMysteryService({log=console}={}) {
     const member=room.members.get(conn.playerId);
     if(member&&member.conn===conn)room.members.delete(conn.playerId);
     conn.mysteryRoomCode=null;
-    if(room.ownerId===conn.playerId)room.ownerId=room.members.keys().next().value||null;
+    if(room.ownerId===conn.playerId){const next=[...room.members.values()].find(m=>m.conn)||[...room.members.values()][0];room.ownerId=next?.playerId||null;}
     room.lastActive=Date.now();
     if(!room.members.size)rooms.delete(code);else sendState(room);
     conn.send({type:'mystery-left'});
