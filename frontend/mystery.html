@@ -7,38 +7,35 @@
 <meta name="description" content="O Mistério da 2-ON — investigações cinematográficas individuais, em equipas ou cooperativas.">
 <title>O Mistério da 2-ON · 2-ON GAMES</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./mystery.css?v=20261222-3">
+<link rel="stylesheet" href="./mystery.css?v=20261222-4">
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">2·ON <small>GAMES · INVESTIGAÇÃO</small></div><div><a href="games.html">← Voltar aos Games</a> · <span id="connection" class="status">A ligar…</span></div></header>
+<header class="top"><a class="brand" href="games.html">2·ON <small>GAMES</small></a><div class="top-actions"><span id="connection" class="status">A ligar…</span><a href="games.html">← Games</a></div></header>
 <section id="home">
-  <div class="hero">
-    <div class="kicker">UMA INVESTIGAÇÃO · MUITAS VERDADES</div>
+  <section class="hero">
+    <div class="kicker">2·ON GAMES / INVESTIGAÇÃO</div>
     <h1>O Mistério da 2-ON</h1>
-    <p>Investiga cenas, descobre objectos, repara mecanismos, cruza testemunhos e identifica a pessoa responsável.</p>
-    <div class="note">Escolhe um caso e cria uma sala privada. Depois, partilha o código com quem vai investigar contigo.</div>
-  </div>
+    <p>Resolve casos, encontra pistas e descobre a verdade — sozinho ou em equipa.</p>
+  </section>
 
   <section class="panel profile-panel" aria-labelledby="profileTitle">
-    <h2 id="profileTitle">1. Identifica-te</h2>
-    <p class="panel-copy">O teu nome será apresentado aos outros participantes e ficará associado à tua investigação.</p>
-    <div class="field"><label for="playerName">Nome do detective</label><input id="playerName" maxlength="24" placeholder="Escreve o teu nome" autocomplete="nickname" required></div>
+    <div class="profile-label"><span class="step-dot">1</span><label for="playerName" id="profileTitle">O teu nome</label></div>
+    <input id="playerName" maxlength="24" placeholder="Nome do detective" autocomplete="nickname" required>
   </section>
 
   <div class="grid lobby-grid">
     <section class="panel" aria-labelledby="createTitle">
-      <h2 id="createTitle">2. Criar nova sala</h2>
-      <p class="panel-copy">Escolhe o caso e a forma como queres jogar. Ao criar, recebes um código privado.</p>
-      <div class="field"><label for="caseId">Caso a investigar</label><select id="caseId">
+      <div class="section-heading"><span class="step-dot">2</span><div><h2 id="createTitle">Criar sala</h2><p class="panel-copy">Escolhe um caso e convida os teus amigos.</p></div></div>
+      <div class="field"><label for="caseId">Caso</label><select id="caseId">
         <option value="livia-1121">Lívia Montserrat · Caso #1121 — Turquia</option>
         <option value="katherin-2019">Caso Katherin Halls — 2019</option>
         <option value="casarao-holloway">O Mistério do Casarão Holloway — Londres</option>
       </select></div>
       <div class="field"><label for="mode">Modo de jogo</label><select id="mode">
-        <option value="cooperative">Cooperativo · todos trabalham juntos</option>
-        <option value="race">Individual · cada detective por si</option>
-        <option value="teams">Equipas · Equipa A contra Equipa B</option>
+        <option value="cooperative">Cooperativo · todos juntos</option>
+        <option value="race">Individual · cada um por si</option>
+        <option value="teams">Equipas · A contra B</option>
       </select></div>
       <p id="modeGuidance" class="mode-guidance">Todos os participantes partilham as mesmas provas e avançam juntos.</p>
       <div class="field" id="teamAField"><label id="teamALabel" for="teamA">Nome do grupo</label><input id="teamA" maxlength="32" value="Grupo 2-ON" placeholder="Ex.: Investigadores 2-ON"></div>
@@ -46,14 +43,12 @@
       <button id="createRoom" class="btn primary" type="button">Criar sala privada</button>
     </section>
 
-    <section class="panel" aria-labelledby="joinTitle">
-      <h2 id="joinTitle">3. Entrar numa sala</h2>
-      <p class="panel-copy">Já recebeste um código? Introduz o código para te juntares aos outros detectives.</p>
-      <div class="field"><label for="roomCode">Código de acesso</label><input id="roomCode" maxlength="6" placeholder="Ex.: K7M2Q9" autocapitalize="characters" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="roomCodeHint"></div>
-      <small id="roomCodeHint" class="field-hint">O código tem seis caracteres. Pede-o à pessoa que criou a sala.</small>
-      <div class="field"><label for="joinTeam">Equipa <span>(apenas em salas competitivas)</span></label><select id="joinTeam"><option value="A">Equipa A</option><option value="B">Equipa B</option></select></div>
-      <button id="joinRoom" class="btn" type="button">Entrar na investigação</button>
-      <p class="tiny">No modo cooperativo, todos ficam no mesmo grupo. No modo individual, a escolha de equipa é ignorada.</p>
+    <section class="panel join-panel" aria-labelledby="joinTitle">
+      <div class="section-heading"><span class="step-dot">3</span><div><h2 id="joinTitle">Entrar numa sala</h2><p class="panel-copy">Já tens um código? Junta-te à investigação.</p></div></div>
+      <div class="field"><label for="roomCode">Código da sala</label><input id="roomCode" maxlength="6" placeholder="Ex.: K7M2Q9" autocapitalize="characters" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="roomCodeHint"></div>
+      <small id="roomCodeHint" class="field-hint">Pede o código a quem criou a sala.</small>
+      <div class="field"><label for="joinTeam">Equipa <span>(salas competitivas)</span></label><select id="joinTeam"><option value="A">Equipa A</option><option value="B">Equipa B</option></select></div>
+      <button id="joinRoom" class="btn" type="button">Entrar na sala</button>
     </section>
   </div>
   <p id="lobbyNotice" role="status" aria-live="polite"></p>
@@ -76,6 +71,6 @@
 </section>
 <footer>2-ON SOLUÇÕES · O Mistério da 2-ON · As respostas são verificadas no servidor.</footer>
 </div>
-<script src="./mystery.js?v=20261222-3" defer></script>
+<script src="./mystery.js?v=20261222-4" defer></script>
 </body>
 </html>
