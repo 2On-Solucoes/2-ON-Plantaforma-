@@ -220,3 +220,44 @@ footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
 @media(prefers-reduced-motion:reduce){
  .lobby-tab,.lobby-forms .go{transition:none}
 }
+
+
+/* Room screen — adapted from the supplied 390×844 investigation-room concept */
+#room{width:min(100%,680px);margin:0 auto}
+#room>.room-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:22px 0 16px;padding:0 0 16px;border-bottom:1px solid #2b4357}
+#room>.room-head>div:first-child{min-width:0}
+#room>.room-head h1{font:700 clamp(1.65rem,6vw,2rem)/1.2 Georgia,serif;color:#f4ecdc;margin:5px 0 3px}
+#room>.room-head .kicker{font-size:.65rem;letter-spacing:.16em}
+#room>.room-head>div:last-child{display:grid;justify-items:end;gap:5px}
+#room>.room-head .tiny{font-size:.7rem;letter-spacing:.08em}
+#room>.room-head .room-code{font-size:1.3rem;letter-spacing:.18em;padding:2px 0;background:transparent;border:0}
+#room>.room-head #copyCode{min-height:38px;padding:6px 11px;font-size:.78rem;border-radius:8px}
+#room .columns{grid-template-columns:1fr;gap:12px}
+#room #lobbyPanel{padding:17px 16px;background:transparent;border:0;border-top:1px solid #2b4357;border-radius:0;box-shadow:none}
+#room #lobbyPanel h2{font:700 1.12rem Inter,system-ui,sans-serif;margin:0 0 10px;color:#f0d49c}
+#room #intro{font-size:.91rem;line-height:1.65;color:#d3dce0;margin:0 0 15px}
+#room .players{gap:7px;margin:0 0 12px}
+#room .player{border-radius:7px;background:#142b3a;padding:7px 10px}
+#room #lobbyPanel .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:16px}
+#room #startGame{min-height:52px;border:0;border-radius:9px;background:#e8b865;color:#17130a}
+#room #leaveRoom{min-height:42px;border:0;background:transparent;color:#ffb4a8}
+#room #lobbyHint{margin-top:10px}
+#room .side-panel{padding:5px 16px;background:transparent;border:0;border-top:1px solid #2b4357;border-radius:0;box-shadow:none}
+#room .side-panel details{padding:12px 0}
+#room .side-panel summary{font:600 .92rem Inter,system-ui,sans-serif;color:#c9d6dc}
+#room #gamePanel,#room #finishPanel{padding:16px;border-radius:12px}
+#room #gamePanel .room-head{margin:0 0 12px}
+#room #finishPanel .actions{display:grid}
+#room #backArchive{width:100%}
+@media(min-width:760px){
+ #room{width:min(100%,900px)}
+ #room .columns{grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);align-items:start}
+ #room #lobbyPanel{padding:20px}
+}
+@media(max-width:430px){
+ #room>.room-head{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ #room>.room-head .room-code{font-size:1.12rem;letter-spacing:.13em}
+ #room>.room-head #copyCode{font-size:.72rem;padding:5px 8px}
+ #room #lobbyPanel{padding:15px 2px}
+ #room #intro{font-size:.88rem}
+}
