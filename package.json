@@ -7,7 +7,7 @@
   },
   "scripts": {
     "start": "node backend/server.js",
-    "test": "node backend/test/engine.test.js && node backend/test/games.test.js && node backend/test/timing.test.js && node backend/test/mystery.test.js",
+    "test": "node backend/test/engine.test.js && node backend/test/games.test.js && node backend/test/timing.test.js && node backend/test/mystery.test.js && node backend/test/mystery-ui.test.js",
     "test:e2e": "node backend/test/e2e.test.js"
   }
 }
