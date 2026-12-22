@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111b">
+<meta name="description" content="O Mistério da 2-ON — investigações cinematográficas individuais, em equipas ou cooperativas.">
+<title>O Mistério da 2-ON · 2-ON GAMES</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#07111b;--panel:#102231;--panel2:#172d3d;--ink:#f3f1e9;--muted:#a8bac5;--line:#385064;--gold:#e7b85c;--green:#8dd6a8;--red:#ff9b8e;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% -20%,#284a5e 0,transparent 55%),linear-gradient(180deg,#07111b,#0b1823 65%,#060d14);font:16px/1.55 Inter,system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:var(--gold)}.wrap{width:min(100% - 24px,980px);margin:auto;padding:18px 0 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 18px;border-bottom:1px solid #ffffff20}.brand{font-weight:900;letter-spacing:.16em;color:var(--gold)}.brand small{display:block;color:var(--muted);letter-spacing:.08em;font-size:.68rem}.top a{font-size:.9rem;text-decoration:none}.status{font-size:.82rem;color:var(--muted)}.status.online{color:var(--green)}
+.hero{position:relative;overflow:hidden;margin:22px 0;padding:clamp(22px,5vw,48px);border:1px solid #e7b85c55;border-radius:24px;background:linear-gradient(125deg,#122a3b,#0a1824 70%);box-shadow:0 24px 70px #0007}
+.hero:after{content:"";position:absolute;width:260px;height:260px;right:-60px;top:-95px;border-radius:50%;background:radial-gradient(circle,#e7b85c44,transparent 68%);pointer-events:none}
+.kicker{font-size:.75rem;letter-spacing:.2em;color:var(--gold);font-weight:800}.hero h1{font:700 clamp(2.1rem,7vw,4.2rem)/1.04 Georgia,serif;margin:.45rem 0 1rem;color:#f4d18b}.hero p{max-width:680px;color:#c5d1d7}.note{padding:14px 16px;background:#e7b85c12;border:1px solid #e7b85c44;border-radius:14px;color:#e9dfc9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.panel{background:linear-gradient(145deg,#142a39,#0d1d29);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 35px #0003}.panel h2,.panel h3{font-family:Georgia,serif;margin:.1rem 0 .65rem}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:.88rem;color:var(--muted)}input,select{width:100%;min-height:46px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#091722;color:var(--ink)}
+.btn{border:1px solid var(--line);background:#1b3445;color:var(--ink);padding:11px 15px;border-radius:12px;min-height:46px;font-weight:700}.btn:hover{border-color:var(--gold)}.btn.primary{background:linear-gradient(135deg,#f2d28e,#d59b42);color:#211706;border-color:#e7b85c}.btn.ghost{background:transparent}.btn.danger{border-color:#a95d56;color:#ffc2b9}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.hidden{display:none!important}
+.room-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:22px 0}.room-code{font:800 1.35rem ui-monospace,monospace;letter-spacing:.16em;color:var(--gold);background:#e7b85c12;padding:8px 12px;border-radius:10px;border:1px dashed #e7b85c88}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:.75rem;color:var(--gold);border:1px solid #e7b85c55;padding:4px 9px;border-radius:999px}
+.players{display:flex;flex-wrap:wrap;gap:8px}.player{padding:7px 11px;background:#1a3445;border:1px solid var(--line);border-radius:999px;font-size:.85rem}.player.off{opacity:.5}
+.progress{display:flex;gap:6px;margin:16px 0}.progress span{height:5px;flex:1;border-radius:8px;background:#385064}.progress span.on{background:var(--gold);box-shadow:0 0 12px #e7b85c77}
+.challenge{margin-top:16px}.challenge h2{font:700 clamp(1.5rem,4vw,2.1rem) Georgia,serif}.challenge p{color:#c4d0d6}.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin:14px 0}.item{min-height:92px;display:grid;place-items:center;gap:3px;text-align:center;background:#142b3a;border:1px solid var(--line);border-radius:13px;color:var(--ink);padding:10px}.item .emoji{font-size:1.8rem}.item small{color:var(--muted);font-size:.75rem}.item.found,.item:disabled{border-color:var(--green);background:#17382f;opacity:.75}.choices{display:grid;gap:9px;margin:14px 0}.choice{text-align:left;padding:14px;border-radius:12px;background:#142b3a;border:1px solid var(--line);color:var(--ink)}.choice:hover{border-color:var(--gold)}
+.circuit{display:grid;grid-template-columns:repeat(3,minmax(62px,90px));gap:8px;justify-content:center;margin:18px auto}.circuit button{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#0a1924;color:#728592;font-size:1.5rem}.circuit button.lit{background:#e7b85c;color:#241a08;border-color:#f4d18b;box-shadow:0 0 20px #e7b85c44}
+.evidence{display:grid;gap:9px}.evidence article{background:#102332;border:1px solid #385064;border-left:3px solid var(--gold);padding:12px;border-radius:10px}.evidence p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.columns{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.columns{grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr)}}
+.chat{display:grid;gap:8px}.chatlog{height:150px;overflow:auto;background:#081722;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:.85rem}.chatlog p{margin:4px 0}.chatform{display:flex;gap:6px}.chatform input{min-width:0}.tiny{font-size:.8rem;color:var(--muted)}#notice{min-height:1.4em;color:var(--red);margin:10px 0}#notice.good{color:var(--green)}
+footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">2·ON <small>GAMES · INVESTIGAÇÃO</small></div><div><a href="games.html">← Voltar aos Games</a> · <span id="connection" class="status">A ligar…</span></div></header>
+<section id="home">
+  <div class="hero"><div class="kicker">UMA INVESTIGAÇÃO · MUITAS VERDADES</div><h1>O Mistério da 2-ON</h1><p>Investiga cenas, descobre objectos, repara mecanismos, cruza testemunhos e identifica a pessoa responsável. Joga individualmente, em equipas ou em cooperação.</p><div class="note">As pistas e as respostas são validadas pelo servidor. Em partidas competitivas, vence a primeira pessoa ou equipa a apresentar a acusação correcta.</div></div>
+  <div class="grid">
+    <section class="panel"><h2>Criar investigação</h2>
+      <div class="field"><label for="playerName">Nome do detective</label><input id="playerName" maxlength="24" placeholder="O teu nome" autocomplete="nickname"></div>
+      <div class="field"><label for="caseId">Caso</label><select id="caseId"><option value="farol-001">Campanha · O Mistério do Farol</option><option value="mansion-002">Independente · A Mansão Silenciosa</option><option value="train-003">Independente · O Último Comboio</option></select></div>
+      <div class="field"><label for="mode">Modo</label><select id="mode"><option value="race">Corrida individual (2–12 detectives)</option><option value="teams">Competição entre equipas</option><option value="cooperative">Cooperativo (todos juntos)</option></select></div>
+      <div class="field"><label for="teamA">Nome da Equipa A</label><input id="teamA" maxlength="32" value="Equipa Alfa"></div>
+      <div class="field"><label for="teamB">Nome da Equipa B</label><input id="teamB" maxlength="32" value="Equipa Beta"></div>
+      <button id="createRoom" class="btn primary">Criar sala privada</button>
+    </section>
+    <section class="panel"><h2>Entrar numa sala</h2>
+      <div class="field"><label for="joinName">Nome do detective</label><input id="joinName" maxlength="24" placeholder="O teu nome"></div>
+      <div class="field"><label for="roomCode">Código da sala</label><input id="roomCode" maxlength="6" placeholder="Ex.: K7M2Q" autocapitalize="characters" autocomplete="off"></div>
+      <div class="field"><label for="joinTeam">Equipa (apenas no modo equipas)</label><select id="joinTeam"><option value="A">Equipa A</option><option value="B">Equipa B</option></select></div>
+      <button id="joinRoom" class="btn">Entrar com código</button>
+      <p class="tiny">Partilha o código com os teus colegas. Até 12 participantes por sala.</p>
+    </section>
+  </div>
+</section>
+
+<section id="room" class="hidden">
+  <div class="room-head"><div><div class="kicker">DOSSIÊ DE INVESTIGAÇÃO</div><h1 id="caseTitle" style="font:700 clamp(1.7rem,5vw,2.8rem) Georgia,serif;margin:.25rem 0">Sala</h1><span id="caseMode" class="badge"></span></div><div><div class="tiny">CÓDIGO DA SALA</div><div class="room-code" id="roomCodeView">------</div><button class="btn ghost" id="copyCode">Copiar convite</button></div></div>
+  <div class="columns">
+    <div>
+      <section class="panel" id="lobbyPanel"><h2>Equipa de investigação</h2><p id="intro"></p><div id="players" class="players"></div><div class="actions"><button id="startGame" class="btn primary">Iniciar investigação</button><button id="leaveRoom" class="btn danger">Sair da sala</button></div><p class="tiny" id="lobbyHint">A aguardar participantes…</p></section>
+      <section class="panel hidden" id="gamePanel"><div class="room-head"><div><span id="stageLabel" class="badge">Pista 1/5</span><h2 id="challengeTitle"></h2></div><div class="room-code" id="clock">0:00</div></div><div class="progress" id="stageProgress"></div><p id="challengePrompt"></p><div id="challengeArea" class="challenge"></div><div id="notice" role="status" aria-live="polite"></div><h3>Provas recolhidas</h3><div id="evidence" class="evidence"></div><button id="showChronology" class="btn ghost">Consultar cronologia</button><div id="chronology" class="tiny hidden"></div></section>
+      <section class="panel hidden" id="finishPanel"><span class="badge">INVESTIGAÇÃO CONCLUÍDA</span><h2 id="finishTitle"></h2><p id="finishText"></p><div class="actions"><button id="backArchive" class="btn primary">Voltar ao arquivo</button></div></section>
+    </div>
+    <aside class="grid" style="align-content:start">
+      <section class="panel"><h3>Classificação</h3><div id="standings" class="evidence"></div></section>
+      <section class="panel chat"><h3>Comunicação da equipa</h3><div id="chatlog" class="chatlog" aria-live="polite"></div><form id="chatform" class="chatform"><input id="chatText" maxlength="240" placeholder="Enviar mensagem…" aria-label="Mensagem"><button class="btn" type="submit">Enviar</button></form></section>
+      <section class="panel"><h3>Suspeitos</h3><div id="suspects" class="evidence"></div></section>
+    </aside>
+  </div>
+</section>
+<footer>2-ON SOLUÇÕES · O Mistério da 2-ON · As respostas são verificadas no servidor.</footer>
+</div>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+let ws=null,token=LS.get('2on_session_token')||'',playerId=LS.get('2on_player_id')||'',name=LS.get('2on_player_name')||'',roomCode=LS.get('2on_mystery_room')||'',authed=false,state=null,clockOffset=0,reconnectTimer=null,clockTimer=null;
+$('playerName').value=name;$('joinName').value=name;
+function notice(text,good=false){$('notice').textContent=text;$('notice').classList.toggle('good',good)}
+function setConnection(text,online){$('connection').textContent=text;$('connection').classList.toggle('online',online)}
+async function initSession(){
+ const headers={'content-type':'application/json'};if(token)headers.Authorization='Bearer '+token;
+ const r=await fetch('/api/session',{method:'POST',headers,body:JSON.stringify({name:name||'Detective'})});
+ const d=await r.json();if(!r.ok||!d.playerId)throw new Error(d.error||'Sessão indisponível');
+ token=d.token;playerId=d.playerId;name=d.name||name||'Detective';LS.set('2on_session_token',token);LS.set('2on_player_id',playerId);LS.set('2on_player_name',name);
+}
+function send(data){if(!ws||ws.readyState!==WebSocket.OPEN||!authed){notice('A ligação ainda não está pronta. Aguarda um instante.');return false}ws.send(JSON.stringify({...data,actionId:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()}));return true}
+async function connect(){
+ try{await initSession()}catch(e){setConnection('Sem sessão',false);notice(e.message);return}
+ const protocol=location.protocol==='https:'?'wss:':'ws:';ws=new WebSocket(protocol+'//'+location.host+'/');
+ ws.addEventListener('open',()=>{setConnection('A autenticar…',false);ws.send(JSON.stringify({type:'session-auth',token}))});
+ ws.addEventListener('message',e=>{
+  let m;try{m=JSON.parse(e.data)}catch{return}
+  if(m.type==='session-ready'){authed=true;setConnection('Ligado',true);if(roomCode)send({type:'mystery-rejoin',roomCode});return}
+  if(m.type==='session-required'){authed=false;setConnection('Sessão expirada',false);return}
+  if(m.type==='mystery-created'||m.type==='mystery-joined'||m.type==='mystery-rejoined'){roomCode=m.roomCode;LS.set('2on_mystery_room',roomCode);state=m.state;showRoom();render();return}
+  if(m.type==='mystery-state'){state=m.state;clockOffset=(state.serverTime||Date.now())-Date.now();showRoom();render();return}
+  if(m.type==='mystery-error'||m.type==='mystery-info'){notice(m.message||'Ocorreu um problema.',m.type==='mystery-info');return}
+  if(m.type==='mystery-chat'){appendChat(m.message);return}
+  if(m.type==='mystery-left'){roomCode='';LS.del('2on_mystery_room');state=null;showHome();return}
+ });
+ ws.addEventListener('close',()=>{authed=false;setConnection('Reconectar…',false);clearTimeout(reconnectTimer);reconnectTimer=setTimeout(connect,1800)});
+ ws.addEventListener('error',()=>setConnection('A verificar ligação…',false));
+}
+function showRoom(){if(state){$('home').classList.add('hidden');$('room').classList.remove('hidden')}else showHome()}
+function showHome(){$('home').classList.remove('hidden');$('room').classList.add('hidden');clearInterval(clockTimer)}
+function render(){
+ if(!state)return;
+ $('caseTitle').textContent=state.caseTitle;$('caseMode').textContent=({race:'Corrida individual',teams:'Competição entre equipas',cooperative:'Investigação cooperativa'})[state.mode]||state.mode;
+ $('roomCodeView').textContent=state.roomCode;$('intro').textContent=state.intro;
+ $('players').innerHTML=state.players.map(p=>'<span class="player '+(p.online?'':'off')+'">'+esc(p.name)+(p.team?' · '+esc(state.teamNames[p.team]||p.team):'')+(p.online?'':' · offline')+'</span>').join('');
+ $('startGame').classList.toggle('hidden',state.status!=='lobby'||state.ownerId!==playerId);
+ $('lobbyPanel').classList.toggle('hidden',state.status!=='lobby');$('gamePanel').classList.toggle('hidden',state.status!=='playing');$('finishPanel').classList.toggle('hidden',state.status!=='finished');
+ $('lobbyHint').textContent=state.mode==='race'?'A corrida individual começa com pelo menos dois detectives.':state.mode==='teams'?'A equipa A e a equipa B precisam de pelo menos um membro.':'Todos os participantes partilham as mesmas provas.';
+ $('standings').innerHTML=state.standings.map(s=>'<article><b>'+esc(s.name)+'</b><p>'+s.clues+'/5 provas · '+s.penalty+'s penalização · '+(s.online?'online':'offline')+'</p></article>').join('');
+ $('suspects').innerHTML=state.suspects.map(s=>'<article><b>'+esc(s.name)+'</b><p>'+esc(s.role)+'</p></article>').join('');
+ if(state.status==='playing')renderGame();
+ if(state.status==='finished')renderFinish();
+}
+function renderGame(){
+ const p=state.progress,c=state.challenge;
+ $('stageLabel').textContent=p.stage>=5?'Acusação final':'Pista '+(p.stage+1)+'/5';
+ $('challengeTitle').textContent=c?c.title:'Acusação final';$('challengePrompt').textContent=c?c.prompt:'Reúne as provas e identifica a pessoa responsável.';
+ $('stageProgress').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(i<p.stage?'on':'')+'"></span>').join('');
+ $('evidence').innerHTML=p.clues.map((v,i)=>'<article><b>Prova '+(i+1)+' — '+esc(v.title)+'</b><p>'+esc(v.text)+'</p></article>').join('')||'<p class="tiny">Ainda não recolheste provas.</p>';
+ $('chronology').innerHTML=state.chronology.map(x=>'<p>'+esc(x)+'</p>').join('');
+ clearInterval(clockTimer);const tick=()=>{const sec=Math.max(0,Math.floor((Date.now()+clockOffset-state.startedAt)/1000)+(p.penalty||0));$('clock').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};tick();clockTimer=setInterval(tick,1000);
+ const box=$('challengeArea');box.innerHTML='';
+ if(!c){state.suspects.forEach(s=>{const b=document.createElement('button');b.className='choice';b.textContent='Acusar: '+s.name;b.onclick=()=>send({type:'mystery-accuse',suspectId:s.id});box.append(b)});return}
+ if(c.type==='search'||c.type==='detail'){
+  const found=new Set(c.found||p.objectsFound||[]);const grid=document.createElement('div');grid.className='items';
+  c.items.forEach(it=>{const b=document.createElement('button');b.className='item'+(found.has(it.id)?' found':'');b.disabled=found.has(it.id);b.innerHTML='<span class="emoji">'+esc(it.icon)+'</span><small>'+esc(it.label)+'</small>';b.onclick=()=>send({type:'mystery-action',action:'object',id:it.id});grid.append(b)});box.append(grid);
+ }else if(c.type==='quiz'||c.type==='timeline'){
+  const list=document.createElement('div');list.className='choices';c.options.forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.text;b.onclick=()=>send({type:'mystery-action',action:'answer',id:o.id});list.append(b)});box.append(list);
+ }else if(c.type==='repair'){
+  const grid=document.createElement('div');grid.className='circuit';(p.board||c.board).forEach((v,i)=>{const b=document.createElement('button');b.className=v?'lit':'';b.textContent=v?'✦':'·';b.setAttribute('aria-label','Circuito '+(i+1));b.onclick=()=>send({type:'mystery-action',action:'repair',index:i});grid.append(b)});box.append(grid);
+ }
+}
+function renderFinish(){
+ clearInterval(clockTimer);const winner=state.winner||{};
+ $('finishTitle').textContent=winner.name?'Vitória: '+winner.name:winner.player?'Vitória de '+winner.player:'Investigação concluída';
+ $('finishText').textContent=(state.solution?'Responsável identificado: '+state.solution+'. ':'')+(state.finale||'O caso foi concluído.');
+}
+function appendChat(m){const p=document.createElement('p');p.textContent=(m.name||'Detective')+': '+(m.text||'');$('chatlog').append(p);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+$('createRoom').onclick=()=>{name=$('playerName').value.trim()||'Detective';LS.set('2on_player_name',name);if(send({type:'mystery-create',name,caseId:$('caseId').value,mode:$('mode').value,teamA:$('teamA').value,teamB:$('teamB').value}))notice('A criar sala…',true)};
+$('joinRoom').onclick=()=>{name=$('joinName').value.trim()||'Detective';LS.set('2on_player_name',name);const code=$('roomCode').value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){notice('Introduz um código válido de seis caracteres.');return}send({type:'mystery-join',name,roomCode:code,team:$('joinTeam').value})};
+$('startGame').onclick=()=>send({type:'mystery-start'});
+$('leaveRoom').onclick=()=>send({type:'mystery-leave'});
+$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(state.roomCode);notice('Código copiado.',true)}catch{notice('Código da sala: '+state.roomCode)}};
+$('showChronology').onclick=()=>$('chronology').classList.toggle('hidden');
+$('chatform').onsubmit=e=>{e.preventDefault();const text=$('chatText').value.trim();if(text){send({type:'mystery-chat',text});$('chatText').value=''}};
+$('backArchive').onclick=()=>{send({type:'mystery-leave'});showHome()};
+$('roomCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase());
+connect();
+setInterval(()=>{if(ws&&ws.readyState===WebSocket.OPEN&&authed)ws.send(JSON.stringify({type:'ping',t:Date.now()}))},20000);
+})();
+</script>
+</body>
+</html>
