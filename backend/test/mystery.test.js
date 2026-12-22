@@ -22,13 +22,17 @@ function state(conn){const m=conn.lastMessage('mystery-state');assert.ok(m,'expe
   assert.equal(Object.hasOwn(state(a).challenge,'answer'),false,'answer must never reach clients');
 
   const c=CASES.find(x=>x.id==='farol-001');
-  for(const id of c.stages[0].targets)action(service,a,'mystery-action',{action:'object',id});
-  assert.equal(state(a).progress.clues.length,1);
-  action(service,a,'mystery-action',{action:'answer',id:c.stages[1].answer});
-  for(const index of [0,2,4,7])action(service,a,'mystery-action',{action:'repair',index});
-  action(service,a,'mystery-action',{action:'object',id:c.stages[3].target});
-  action(service,a,'mystery-action',{action:'answer',id:c.stages[4].answer});
-  assert.equal(state(a).progress.clues.length,5);
+  assert.equal(state(a).totalStages,8,'each investigation must have eight chapters');
+  assert.ok(state(a).sceneImage.endsWith('farol.svg'),'the case must provide illustrated scenery');
+  for(const stage of c.stages){
+    assert.ok(stage.narrative&&stage.dialogue?.length,'each chapter must carry narrative and dialogue');
+    if(stage.type==='search')for(const id of stage.targets)action(service,a,'mystery-action',{action:'object',id});
+    else if(stage.type==='detail')action(service,a,'mystery-action',{action:'object',id:stage.target});
+    else if(stage.type==='quiz'||stage.type==='timeline')action(service,a,'mystery-action',{action:'answer',id:stage.answer});
+    else if(stage.type==='repair')for(const index of [0,2,4,7])action(service,a,'mystery-action',{action:'repair',index});
+    else assert.fail('unsupported chapter type: '+stage.type);
+  }
+  assert.equal(state(a).progress.clues.length,c.stages.length);
   action(service,a,'mystery-accuse',{suspectId:c.culprit});
   assert.equal(state(a).status,'finished');
   assert.equal(state(a).winner.name,'Ana');
