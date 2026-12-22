@@ -2,7 +2,7 @@
 const CACHE = '2on-v3';
 const PRECACHE = [
   './', './index.html', './home.css', './home.js', './app-core.js',
-  './games.html', './games.css', './games.js',
+  './games.html', './games.css', './games.js', './mystery.html',
   './streaming/', './streaming/index.html', './streaming/streaming.css', './streaming/streaming.js', './streaming/lobby.js', './streaming/ui.js',
   './vendor/qrcode.min.js', './icon-192.png', './icon-512.png', './assets/icon.svg', './manifest.json'
 ];
