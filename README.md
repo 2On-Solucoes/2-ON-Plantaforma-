@@ -274,3 +274,10 @@ A área de investigação cinematográfica está integrada em `frontend/mystery.
 - **Testes:** `node backend/test/mystery.test.js` ou `npm test`.
 
 O serviço de investigação é implementado em `backend/mystery.js` e ligado ao dispatcher WebSocket em `backend/games.js`. Não exige Supabase nem novas credenciais: reutiliza a sessão de jogador e a infraestrutura de WebSocket já existentes na plataforma.
+
+
+### Evolução cinematográfica de O Mistério da 2-ON
+
+As três investigações foram expandidas para **oito capítulos cada**, com narrativa progressiva, diálogos entre personagens, cronologia mais rica, pistas interligadas e motivos emocionais. Os enredos incluem cartas antigas, promessas, amores interrompidos e dilemas de confiança, mantendo o conteúdo apropriado e sem cenas gráficas.
+
+A interface apresenta ilustrações SVG originais por investigação e por capítulo, texto narrativo, falas de personagens, dossiê de provas e painéis laterais recolhíveis para reduzir a repetição visual. As imagens também entram no precache do PWA. Os testes percorrem os oito capítulos de cada caso e verificam a presença de narrativa, diálogo e ilustração.
