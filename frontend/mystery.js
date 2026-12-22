@@ -154,6 +154,17 @@ function renderFinish(){
  $('finishText').textContent=(state.solution?'Responsável identificado: '+state.solution+'. ':'')+(state.finale||'O caso foi concluído.');
 }
 function appendChat(m){const p=document.createElement('p');p.textContent=(m.name||'Detective')+': '+(m.text||'');$('chatlog').append(p);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+function setLobbyTab(tab){
+ const create=tab==='create';
+ const createPanel=$('createPanel'),joinPanel=$('joinPanel');
+ const createTab=$('lobbyTabCreate'),joinTab=$('lobbyTabJoin');
+ createPanel.hidden=!create;createPanel.classList.toggle('hidden',!create);
+ joinPanel.hidden=create;joinPanel.classList.toggle('hidden',create);
+ createTab.classList.toggle('active',create);joinTab.classList.toggle('active',!create);
+ createTab.setAttribute('aria-selected',String(create));joinTab.setAttribute('aria-selected',String(!create));
+}
+$('lobbyTabCreate').addEventListener('click',()=>setLobbyTab('create'));
+$('lobbyTabJoin').addEventListener('click',()=>setLobbyTab('join'));
 $('mode').addEventListener('change',updateModeFields);
 updateModeFields();
 $('createRoom').onclick=async()=>{
