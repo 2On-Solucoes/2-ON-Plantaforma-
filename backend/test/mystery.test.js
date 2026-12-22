@@ -25,16 +25,16 @@ function solveAll(service,conn,caseData){
 (function raceModeServerValidatesAndDeclaresFirstCorrectWinner(){
   const service=createMysteryService({log:{error(){}}});
   const a=client('p-a','Ana'),b=client('p-b','Bruno');
-  action(service,a,'mystery-create',{caseId:'farol-001',mode:'race',name:'Ana'});
+  action(service,a,'mystery-create',{caseId:'livia-1121',mode:'race',name:'Ana'});
   const code=a.lastMessage('mystery-created').roomCode;
   action(service,b,'mystery-join',{roomCode:code,name:'Bruno'});
   action(service,a,'mystery-start');
   assert.equal(state(a).status,'playing');
   assert.equal(Object.hasOwn(state(a).challenge,'answer'),false,'answer must never reach clients');
 
-  const c=CASES.find(x=>x.id==='farol-001');
+  const c=CASES.find(x=>x.id==='livia-1121');
   assert.equal(state(a).totalStages,8,'each investigation must have eight chapters');
-  assert.ok(state(a).sceneImage.endsWith('farol.svg'),'the case must provide illustrated scenery');
+  assert.ok(state(a).sceneImage.endsWith('livia.svg'),'the case must provide illustrated scenery');
   solveAll(service,a,c);
   assert.equal(state(a).progress.clues.length,c.stages.length);
   action(service,a,'mystery-accuse',{suspectId:c.culprit});
@@ -46,12 +46,12 @@ function solveAll(service,conn,caseData){
 (function teamsShareEvidenceAcrossMembers(){
   const service=createMysteryService({log:{error(){}}});
   const a=client('p-a','Capitã A'),b=client('p-b','Capitão B'),mate=client('p-c','Colega A');
-  action(service,a,'mystery-create',{caseId:'mansion-002',mode:'teams',name:'Capitã A'});
+  action(service,a,'mystery-create',{caseId:'katherin-2019',mode:'teams',name:'Capitã A'});
   const code=a.lastMessage('mystery-created').roomCode;
   action(service,mate,'mystery-join',{roomCode:code,team:'A',name:'Colega A'});
   action(service,b,'mystery-join',{roomCode:code,team:'B',name:'Capitão B'});
   action(service,a,'mystery-start');
-  const c=CASES.find(x=>x.id==='mansion-002');
+  const c=CASES.find(x=>x.id==='katherin-2019');
   for(const id of c.stages[0].targets)action(service,mate,'mystery-action',{action:'object',id});
   assert.equal(state(a).progress.clues.length,1);
   assert.equal(state(mate).progress.clues.length,1);
@@ -62,7 +62,7 @@ function solveAll(service,conn,caseData){
 (function cooperativeModeCanStartWithOneMember(){
   const service=createMysteryService({log:{error(){}}});
   const a=client('p-a','Investigador');
-  action(service,a,'mystery-create',{caseId:'train-003',mode:'cooperative',name:'Investigador'});
+  action(service,a,'mystery-create',{caseId:'casarao-holloway',mode:'cooperative',name:'Investigador'});
   action(service,a,'mystery-start');
   assert.equal(state(a).status,'playing');
   for(const c of CASES){
