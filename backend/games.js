@@ -183,7 +183,10 @@ function attach(server, opts) {
       case 'game-voice': case 'game-voice-ready': case 'game-voice-state': return relayVoice(conn, m);
       case 'championship-watch': return;
       case 'championship-chat': return conn.send({ type: 'game-info', message: 'Os campeonatos ainda não estão disponíveis neste servidor.' });
-      default: if (mystery.handle(conn, m)) return; streaming.handle(conn, m); return;
+      default:
+        if ((m.type === 'mystery-create' || m.type === 'mystery-join') && conn.roomCode) leaveCurrent(conn);
+        if (mystery.handle(conn, m)) return;
+        streaming.handle(conn, m); return;
     }
   }
   function replayDuplicate(conn, m) {
@@ -322,6 +325,7 @@ function attach(server, opts) {
   function leaveCurrent(conn) { if (conn.roomCode) leaveRoom(conn, false); }
   function createRoom(conn, m) {
     leaveCurrent(conn);
+    if (conn.mysteryRoomCode) mystery.handle(conn, { type: 'mystery-leave' });
     const gameType = typeof m.gameType === 'string' && Object.prototype.hasOwnProperty.call(GAMES, m.gameType) ? m.gameType : null;
     if (!gameType) return err(conn, 'Jogo inválido.', 'bad-game');
     if (rooms.size >= 5000) return err(conn, 'Servidor cheio. Tenta mais tarde.', 'full');
@@ -341,6 +345,7 @@ function attach(server, opts) {
     const code = clean(m.roomCode, 12).toUpperCase();
     const room = rooms.get(code);
     if (!room) return err(conn, 'Sala não encontrada. Confirma o código.', 'room-not-found');
+    if (conn.mysteryRoomCode) mystery.handle(conn, { type: 'mystery-leave' });
     conn.name = clean(m.name, 24) || conn.name || 'Jogador';
     const mine = seatOf(room, conn.playerId);
     if (mine) return takeOverSeat(conn, room, mine, 'game-joined');
