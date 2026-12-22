@@ -134,3 +134,38 @@ footer{margin-top:28px;color:var(--muted);font-size:.78rem;text-align:center}
 @media(min-width:760px){
  .profile-panel{grid-template-columns:180px minmax(0,1fr)}
 }
+
+
+/* Room setup forms — compact grouping, clear actions, mobile-first rhythm */
+.lobby-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px}
+.lobby-grid>.panel{min-width:0;padding:18px}
+.lobby-grid .section-heading{margin-bottom:14px}
+.lobby-grid .section-heading h2{font-size:1.38rem;line-height:1.2}
+.lobby-grid .panel-copy{font-size:.82rem;line-height:1.4;margin:4px 0 0}
+.field-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-pair .field{min-width:0}
+.lobby-grid .field{gap:6px;margin:8px 0 12px}
+.lobby-grid .field label,.join-code-field>label{font-size:.82rem;font-weight:650;color:#bdcbd2}
+.lobby-grid input,.lobby-grid select{min-height:48px;border-radius:10px;font-size:.94rem;padding:10px 12px}
+.mode-guidance{margin:4px 0 12px;padding:8px 10px;font-size:.77rem;line-height:1.4;border-radius:9px}
+.lobby-grid .btn{width:100%;min-height:49px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px}
+.join-code-field{display:grid;gap:7px;margin:4px 0 14px}
+.join-code-field input{font-size:1.12rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.join-code-field input::placeholder{font-size:.92rem;font-weight:450;letter-spacing:.06em;text-transform:none}
+.join-panel .field-hint{font-size:.75rem;line-height:1.4;margin:0}
+#joinTeamField{margin-top:0}
+#lobbyNotice{padding:0 3px}
+@media(max-width:600px){
+ .lobby-grid{grid-template-columns:1fr;gap:10px}
+ .lobby-grid>.panel{padding:15px}
+ .lobby-grid .section-heading{margin-bottom:11px}
+ .lobby-grid .section-heading h2{font-size:1.28rem}
+ .field-pair{grid-template-columns:1fr;gap:0}
+ .lobby-grid .field{margin:7px 0 10px}
+ .mode-guidance{margin:2px 0 9px}
+ .join-code-field{margin:4px 0 12px}
+ .lobby-grid .btn{margin-top:7px;min-height:48px}
+}
+@media(min-width:760px){
+ .lobby-grid>.panel{padding:20px}
+}
