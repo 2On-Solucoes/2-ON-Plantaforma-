@@ -20,7 +20,7 @@ assert.match(js, /function updateModeFields\(/, 'mode changes simplify team fiel
 assert.match(js, /finishLobbyAction\(/, 'failed or successful requests reset button state');
 assert.doesNotMatch(js, /showChronology/, 'no obsolete chronology handler remains');
 assert.match(css, /prefers-reduced-motion:reduce/, 'animations respect reduced-motion settings');
-assert.match(sw, /2on-v\\d+/, 'service-worker cache is versioned');
+assert.match(sw, /2on-v[0-9]+/, 'service-worker cache is versioned');
 assert.match(sw, /mystery\.css/);
 assert.match(sw, /mystery\.js/);
 const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
