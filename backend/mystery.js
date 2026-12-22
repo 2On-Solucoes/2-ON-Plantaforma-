@@ -170,6 +170,7 @@ function createMysteryService({log=console}={}) {
     for(const m of room.members.values()) if(m.conn&&!m.conn.closed)m.conn.send({type:'mystery-chat',message:msg});
   }
   function makeRoom(conn,m) {
+    conn.name=clean(m.name,24)||conn.name||'Detective';
     if(conn.mysteryRoomCode) leave(conn);
     if(rooms.size>=1500)return sendError(conn,'O servidor está cheio. Tenta mais tarde.','room-full');
     const caseData=CASES.find(c=>c.id===clean(m.caseId,40));
@@ -187,6 +188,7 @@ function createMysteryService({log=console}={}) {
     sendState(room);
   }
   function joinRoom(conn,m) {
+    conn.name=clean(m.name,24)||conn.name||'Detective';
     const code=clean(m.roomCode,12).toUpperCase(),room=rooms.get(code);
     if(!room)return sendError(conn,'Sala não encontrada. Confirma o código.','room-not-found');
     if(room.status==='finished')return sendError(conn,'Esta investigação já terminou.','room-finished');
