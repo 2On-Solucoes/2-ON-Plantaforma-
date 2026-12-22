@@ -98,9 +98,10 @@ async function runLobbyAction(button,payload,progressText){
 }
 function updateModeFields(){
  const mode=$('mode').value;
- const a=$('teamAField'),b=$('teamBField'),label=$('teamALabel'),help=$('modeGuidance');
+ const a=$('teamAField'),b=$('teamBField'),label=$('teamALabel'),help=$('modeGuidance'),joinTeam=$('joinTeamField');
  if(a)a.classList.toggle('hidden',mode==='race');
  if(b)b.classList.toggle('hidden',mode!=='teams');
+ if(joinTeam)joinTeam.classList.toggle('hidden',mode!=='teams');
  if(label)label.textContent=mode==='cooperative'?'Nome do grupo':'Nome da Equipa A';
  if(help)help.textContent=mode==='race'
   ?'Cada detective investiga por conta própria. O resultado é individual.'
