@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const { GAMES, checkers, other } = require('./game-engine');
 const { createStreaming } = require('./streaming');
+const { createMysteryService } = require('./mystery');
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';     // sem 0/1/I/O (confusão visual)
 const TURN_SECONDS = Number(process.env.TURN_SECONDS) || 30;
@@ -28,6 +29,7 @@ function attach(server, opts) {
   const rooms = new Map();           // código → sala
   const conns = new Set();
   const streaming = createStreaming({ log });   // salas de Streaming (2 pessoas)
+  const mystery = createMysteryService({ log });  // investigações multiplayer
   const globalChat = [];
   const statsFile = path.join(dataDir, 'stats.json');
   let stats = {};
@@ -132,6 +134,7 @@ function attach(server, opts) {
     if (conn.closed) return;
     conn.closed = true; conns.delete(conn);
     try { streaming.onClose(conn); } catch (e) { log.error('[streaming]', e.message); }
+    try { mystery.onClose(conn); } catch (e) { log.error('[mystery]', e.message); }
     detach(conn, 'disconnect');
   }
   const heartbeat = setInterval(() => {
@@ -180,7 +183,10 @@ function attach(server, opts) {
       case 'game-voice': case 'game-voice-ready': case 'game-voice-state': return relayVoice(conn, m);
       case 'championship-watch': return;
       case 'championship-chat': return conn.send({ type: 'game-info', message: 'Os campeonatos ainda não estão disponíveis neste servidor.' });
-      default: streaming.handle(conn, m); return;
+      default:
+        if ((m.type === 'mystery-create' || m.type === 'mystery-join') && conn.roomCode) leaveCurrent(conn);
+        if (mystery.handle(conn, m)) return;
+        streaming.handle(conn, m); return;
     }
   }
   function replayDuplicate(conn, m) {
@@ -319,6 +325,7 @@ function attach(server, opts) {
   function leaveCurrent(conn) { if (conn.roomCode) leaveRoom(conn, false); }
   function createRoom(conn, m) {
     leaveCurrent(conn);
+    if (conn.mysteryRoomCode) mystery.handle(conn, { type: 'mystery-leave' });
     const gameType = typeof m.gameType === 'string' && Object.prototype.hasOwnProperty.call(GAMES, m.gameType) ? m.gameType : null;
     if (!gameType) return err(conn, 'Jogo inválido.', 'bad-game');
     if (rooms.size >= 5000) return err(conn, 'Servidor cheio. Tenta mais tarde.', 'full');
@@ -338,6 +345,7 @@ function attach(server, opts) {
     const code = clean(m.roomCode, 12).toUpperCase();
     const room = rooms.get(code);
     if (!room) return err(conn, 'Sala não encontrada. Confirma o código.', 'room-not-found');
+    if (conn.mysteryRoomCode) mystery.handle(conn, { type: 'mystery-leave' });
     conn.name = clean(m.name, 24) || conn.name || 'Jogador';
     const mine = seatOf(room, conn.playerId);
     if (mine) return takeOverSeat(conn, room, mine, 'game-joined');
@@ -485,7 +493,7 @@ function attach(server, opts) {
     if (!s) return { name: fallbackName || 'Jogador', wins: 0, losses: 0, draws: 0, games: 0 };
     return { name: s.name, wins: s.wins, losses: s.losses, draws: s.draws, games: s.wins + s.losses + s.draws };
   }
-  function shutdown() { streaming.shutdown(); clearInterval(heartbeat); clearInterval(sweeper); clearInterval(ticker); for (const c of [...conns]) c.close(1001); }
-  return { ranking, profile, shutdown, _rooms: rooms };
+  function shutdown() { streaming.shutdown(); mystery.shutdown(); clearInterval(heartbeat); clearInterval(sweeper); clearInterval(ticker); for (const c of [...conns]) c.close(1001); }
+  return { ranking, profile, shutdown, _rooms: rooms, _mystery: mystery };
 }
 module.exports = { attach };

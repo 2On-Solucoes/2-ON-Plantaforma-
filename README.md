@@ -257,3 +257,20 @@ Acesso secreto ao Admin: 5 toques seguidos (em menos de 3 s) no canto inferior e
 Marca normalizada (`2·ON` em gradiente + "Games"), igual à do painel e do Streaming. O cliente já inclui heartbeat, reconexão (online/visibilidade/pageshow), relógio sincronizado com o servidor, Damas com peças jogáveis destacadas e tabuleiro virado para as pretas, e efeitos de som/vibração com botão 🔊 (preferência `2on_muted`).
 
 **Testes:** `node backend/test/games-ui.test.js` (interface e partida real entre dois jogadores), `games.test.js` (protocolo), `engine.test.js` (regras), `timing.test.js` (tempos e reconexão), `e2e.test.js` (browser completo).
+
+
+## O Mistério da 2-ON
+
+A área de investigação cinematográfica está integrada em `frontend/mystery.html` e utiliza o servidor WebSocket já existente em `backend/games.js`, sem introduzir um segundo servidor de tempo real.
+
+- **Modos:** corrida individual, competição entre duas equipas e cooperação.
+- **Salas privadas:** código de seis caracteres, até 12 participantes.
+- **Casos:** O Mistério do Farol (campanha), A Mansão Silenciosa e O Último Comboio (independentes).
+- **Desafios:** objectos escondidos, perguntas e respostas, reparação de circuitos, observação de detalhes e cronologia.
+- **Validação:** soluções e respostas correctas permanecem no servidor; o navegador recebe apenas o desafio e o progresso autorizado.
+- **Equipas:** as provas são partilhadas entre membros da mesma equipa; a equipa adversária mantém o seu próprio progresso.
+- **Reconexão:** o jogador pode recuperar a sala usando a sessão e o código guardado no dispositivo.
+- **Entrada:** `frontend/games.html` → cartão “O Mistério da 2-ON”; também incluído no precache do PWA.
+- **Testes:** `node backend/test/mystery.test.js` ou `npm test`.
+
+O serviço de investigação é implementado em `backend/mystery.js` e ligado ao dispatcher WebSocket em `backend/games.js`. Não exige Supabase nem novas credenciais: reutiliza a sessão de jogador e a infraestrutura de WebSocket já existentes na plataforma.
