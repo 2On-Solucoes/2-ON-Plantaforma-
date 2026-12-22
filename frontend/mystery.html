@@ -7,7 +7,7 @@
 <meta name="description" content="O Mistério da 2-ON — investigações cinematográficas individuais, em equipas ou cooperativas.">
 <title>O Mistério da 2-ON · 2-ON GAMES</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="./mystery.css?v=20261222-4">
+<link rel="stylesheet" href="./mystery.css?v=20261222-5">
 </head>
 <body>
 <div class="wrap">
@@ -24,31 +24,36 @@
     <input id="playerName" maxlength="24" placeholder="Nome do detective" autocomplete="nickname" required>
   </section>
 
-  <div class="grid lobby-grid">
-    <section class="panel" aria-labelledby="createTitle">
-      <div class="section-heading"><span class="step-dot">2</span><div><h2 id="createTitle">Criar sala</h2><p class="panel-copy">Escolhe um caso e convida os teus amigos.</p></div></div>
-      <div class="field"><label for="caseId">Caso</label><select id="caseId">
-        <option value="livia-1121">Lívia Montserrat · Caso #1121 — Turquia</option>
-        <option value="katherin-2019">Caso Katherin Halls — 2019</option>
-        <option value="casarao-holloway">O Mistério do Casarão Holloway — Londres</option>
-      </select></div>
-      <div class="field"><label for="mode">Modo de jogo</label><select id="mode">
-        <option value="cooperative">Cooperativo · todos juntos</option>
-        <option value="race">Individual · cada um por si</option>
-        <option value="teams">Equipas · A contra B</option>
-      </select></div>
-      <p id="modeGuidance" class="mode-guidance">Todos os participantes partilham as mesmas provas e avançam juntos.</p>
+  <div class="lobby-grid">
+    <section class="panel create-panel" aria-labelledby="createTitle">
+      <div class="section-heading"><span class="step-dot">2</span><div><h2 id="createTitle">Criar sala</h2><p class="panel-copy">Prepara a investigação e recebe um código privado.</p></div></div>
+      <div class="field-pair">
+        <div class="field"><label for="caseId">Caso a investigar</label><select id="caseId">
+          <option value="livia-1121">Lívia Montserrat · #1121 — Turquia</option>
+          <option value="katherin-2019">Katherin Halls — 2019</option>
+          <option value="casarao-holloway">Casarão Holloway — Londres</option>
+        </select></div>
+        <div class="field"><label for="mode">Modo de jogo</label><select id="mode">
+          <option value="cooperative">Cooperativo</option>
+          <option value="race">Individual</option>
+          <option value="teams">Equipas</option>
+        </select></div>
+      </div>
+      <p id="modeGuidance" class="mode-guidance">Todos investigam juntos e partilham as provas.</p>
       <div class="field" id="teamAField"><label id="teamALabel" for="teamA">Nome do grupo</label><input id="teamA" maxlength="32" value="Grupo 2-ON" placeholder="Ex.: Investigadores 2-ON"></div>
       <div class="field hidden" id="teamBField"><label for="teamB">Nome da Equipa B</label><input id="teamB" maxlength="32" value="Equipa Beta" placeholder="Ex.: Equipa Beta"></div>
-      <button id="createRoom" class="btn primary" type="button">Criar sala privada</button>
+      <button id="createRoom" class="btn primary" type="button">Criar sala privada <span aria-hidden="true">→</span></button>
     </section>
 
     <section class="panel join-panel" aria-labelledby="joinTitle">
-      <div class="section-heading"><span class="step-dot">3</span><div><h2 id="joinTitle">Entrar numa sala</h2><p class="panel-copy">Já tens um código? Junta-te à investigação.</p></div></div>
-      <div class="field"><label for="roomCode">Código da sala</label><input id="roomCode" maxlength="6" placeholder="Ex.: K7M2Q9" autocapitalize="characters" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="roomCodeHint"></div>
-      <small id="roomCodeHint" class="field-hint">Pede o código a quem criou a sala.</small>
-      <div class="field"><label for="joinTeam">Equipa <span>(salas competitivas)</span></label><select id="joinTeam"><option value="A">Equipa A</option><option value="B">Equipa B</option></select></div>
-      <button id="joinRoom" class="btn" type="button">Entrar na sala</button>
+      <div class="section-heading"><span class="step-dot">3</span><div><h2 id="joinTitle">Entrar numa sala</h2><p class="panel-copy">Já tens um convite? Usa o código recebido.</p></div></div>
+      <div class="join-code-field">
+        <label for="roomCode">Código de acesso</label>
+        <input id="roomCode" maxlength="6" placeholder="6 caracteres" autocapitalize="characters" autocomplete="off" spellcheck="false" inputmode="text" aria-describedby="roomCodeHint">
+        <small id="roomCodeHint" class="field-hint">Pede o código a quem criou a sala.</small>
+      </div>
+      <div class="field hidden" id="joinTeamField"><label for="joinTeam">A tua equipa</label><select id="joinTeam"><option value="A">Equipa A</option><option value="B">Equipa B</option></select></div>
+      <button id="joinRoom" class="btn" type="button">Entrar na investigação <span aria-hidden="true">→</span></button>
     </section>
   </div>
   <p id="lobbyNotice" role="status" aria-live="polite"></p>
@@ -71,6 +76,6 @@
 </section>
 <footer>2-ON SOLUÇÕES · O Mistério da 2-ON · As respostas são verificadas no servidor.</footer>
 </div>
-<script src="./mystery.js?v=20261222-4" defer></script>
+<script src="./mystery.js?v=20261222-5" defer></script>
 </body>
 </html>
