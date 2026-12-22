@@ -29,6 +29,7 @@ function attach(server, opts) {
   const rooms = new Map();           // código → sala
   const conns = new Set();
   const streaming = createStreaming({ log });   // salas de Streaming (2 pessoas)
+  const mystery = createMysteryService({ log });  // investigações multiplayer
   const globalChat = [];
   const statsFile = path.join(dataDir, 'stats.json');
   let stats = {};
